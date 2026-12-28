@@ -290,8 +290,8 @@ def screenchurch(t, root):
     limits = (
         (t("VLC", "VLC"), t("Os vídeos usam o VLC de 64 bits, que é instalado à parte.", "Videos use the 64-bit VLC, which is installed separately.")),
         (t("Traduções", "Translations"),
-         t("Vem só com a Tradução Brasileira (TB). Outras você acrescenta em JSON, se tiver autorização para usá-las.",
-           "Only the Brazilian Portuguese translation TB is included. You add others as JSON, if you are allowed to use them.")),
+         t("O instalador não traz Bíblia. A Tradução Brasileira (TB) é <a href='https://github.com/janioanselmo/ScreenChurchProject/raw/v1.1.1/ScreenChurchData/bibles/TB.json'>um arquivo à parte</a>, que se salva na pasta <code>bibles</code> do programa. Outras você acrescenta do mesmo jeito, se tiver autorização para usá-las.",
+           "The installer has no Bible. The Brazilian Portuguese translation TB is <a href='https://github.com/janioanselmo/ScreenChurchProject/raw/v1.1.1/ScreenChurchData/bibles/TB.json'>a separate file</a>, saved in the <code>bibles</code> folder of the program. You add others the same way, if you are allowed to use them.")),
         (t("Letras da internet", "Lyrics from the internet"),
          t("A busca de letras precisa de internet e nem sempre consegue carregar o resultado.",
            "The lyrics search needs internet and cannot always load the result.")),
@@ -304,10 +304,12 @@ def screenchurch(t, root):
   'Diagram, not a screen of the program. Prepare the next content in the preview; the output only changes when you send it.')}</figcaption></figure></section>
 <section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
 <section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{rows(limits)}</section>
-{install(t, t('Para Windows. Precisa do Python 3.11, 3.12 ou 3.13 de 64 bits, do VLC de 64 bits e do Git.', 'For Windows. It needs 64-bit Python 3.11, 3.12 or 3.13, 64-bit VLC, and Git.'),
-  "ScreenChurchProject", "python screenChurch.py",
-  t('O instalador que está no repositório é da versão 1.0.0, anterior à descrita aqui. Licença MIT.',
-    'The installer in the repository is version 1.0.0, older than the one described here. MIT licence.'))}"""
+<section aria-labelledby="install"><h2 id="install">{t('Instalar', 'Install')}</h2>
+<p class="intro">{t('Para Windows 10 ou 11 de 64 bits. Instale antes o <a href="https://www.videolan.org/vlc/">VLC de 64 bits</a>. Não precisa de Python nem de administrador.',
+  'For 64-bit Windows 10 or 11. Install the <a href="https://www.videolan.org/vlc/">64-bit VLC</a> first. No Python and no administrator rights needed.')}</p>
+<p class="actions"><a class="button" href="{GITHUB}ScreenChurchProject/releases/latest">{t('Baixar o instalador', 'Download the installer')}</a></p>
+<p class="intro">{t('O instalador não tem assinatura digital, e o Windows pode avisar. O programa distribuído é GPLv3; o código próprio é MIT.',
+  'The installer is not digitally signed, so Windows may warn you. The distributed program is GPLv3; the own code is MIT.')}</p></section>"""
 
 
 PAGES = (
