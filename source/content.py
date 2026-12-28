@@ -33,12 +33,59 @@ PROJECTS = (
 )
 
 
+# Programas que partiram do trabalho de outra pessoa: o crédito vai no texto
+SHARED = (
+    ("ImpedanceAnalyze4294A", GITHUB + "ImpedanceAnalyze4294A",
+     "Mede e mostra espectros de impedância com o analisador Keysight 4294A. Parte do ImpedSpec, de Giovani Rech.",
+     "Measures and shows impedance spectra with the Keysight 4294A analyzer. Built on ImpedSpec, by Giovani Rech.", "Python, PyQt5"),
+    ("YoloCellViabilityDetection", GITHUB + "YoloCellViabilityDetection",
+     "Localiza leveduras com e sem azul de metileno em imagens de microscópio, para estimar a viabilidade. TCC de João Henrique Anizelli Godoi na UFSC.",
+     "Finds yeast cells with and without methylene blue in microscope images, to estimate viability. Undergraduate thesis of João Henrique Anizelli Godoi at UFSC.", "Python, YOLOv8"),
+)
+
+# ano, texto em português, texto em inglês. Tudo está no currículo público
+RESEARCH = (
+    ("Doutorado", "PhD",
+     "Desde 2023, na UFSC. Campos elétricos pulsados em fluxo contínuo para inativar leveduras: modelo por dose elétrica efetiva, conferido com medidas feitas na nossa bancada. Orientação de Daniela Ota Hisayasu Suzuki e coorientação de Guilherme Brasil Pintarelli.",
+     "Since 2023, at UFSC. Pulsed electric fields in continuous flow to inactivate yeast: a model based on effective electric dose, checked against measurements from our own bench. Supervised by Daniela Ota Hisayasu Suzuki, with Guilherme Brasil Pintarelli as co-supervisor."),
+    ("Mestrado", "Master's",
+     "2012 a 2014, na UFSC. Eletroporação de célula única com eletrodo capilar: estudos numéricos dos efeitos elétricos e mecânicos na membrana.",
+     "2012 to 2014, at UFSC. Electroporation of a single cell with a capillary electrode: numerical studies of the electrical and mechanical effects on the membrane."),
+)
+PAPERS = (
+    ("2014", '<a href="https://doi.org/10.1111/aor.12333">Numerical Model of Dog Mast Cell Tumor Treated by Electrochemotherapy</a>. Suzuki, Anselmo, de Oliveira, Freytag, Rangel, Marques, Ramos. <em>Artificial Organs</em>.'),
+    ("2014", 'A Blower-Like Approach to Predict the Effectiveness of Vaccines in a TB Dynamic. Fronza, Anselmo, Marques, Pintarelli, Castro. <em>International Journal of Engineering Research and Applications</em>, v. 4, n. 6, p. 233–238.'),
+    ("2014", 'In silico system for early diagnosis of diabetes mellitus complications by using dynamic pupillometry and heart rate variability. Fronza, Anselmo, Marques. <em>BIOMAT 2014</em>, Poznan.'),
+    ("2014", 'Estudos Numéricos dos Influentes Parâmetros da Eletroporação Através de Microcapilares Estirados. Anselmo, Suzuki, Marques. <em>XXIV Congresso Brasileiro de Engenharia Biomédica</em>, Uberlândia.'),
+)
+PATENTS = (
+    ("2026", "Sistema eletrônico de eletroporação baseado em excitação ressonante, com Guilherme Brasil Pintarelli. Depositado pela UFSC.",
+     "Electronic electroporation system based on resonant excitation, with Guilherme Brasil Pintarelli. Filed by UFSC."),
+    ("2025", "Medição de volume por ultrassom, em tempo real, em caminhões de resíduos líquidos. BR 10 2025 001160 3, no INPI.",
+     "Real-time volume measurement by ultrasound in liquid waste trucks. BR 10 2025 001160 3, at the Brazilian patent office."),
+)
+PATH = (
+    ("2009", "Fundador e diretor de P&amp;D da <a href='https://ensatecnologia.github.io/'>ENSA Tecnologia</a>, em Palhoça. Projeto eletrônico dos equipamentos, da placa ao programa.",
+     "Founder and R&amp;D director of <a href='https://ensatecnologia.github.io/en/index.html'>ENSA Tecnologia</a>, in Palhoça, Brazil. Electronic design of the equipment, from the board to the program."),
+    ("2018", "Especialização em gestão empresarial, na Faculdade Municipal de Palhoça.", "Graduate certificate in business management, Faculdade Municipal de Palhoça."),
+    ("2015", "Tecnólogo em Sistemas de Telecomunicações, no IFSC.", "Technologist degree in Telecommunication Systems, IFSC."),
+    ("2011", "Engenharia Elétrica, com ênfase em Telemática, na UNISUL.", "Electrical Engineering, with emphasis on Telematics, UNISUL."),
+    ("2001", "Técnico em Telecomunicações, no IFSC.", "Technical course in Telecommunications, IFSC."),
+)
+TEACHING = (
+    ("Aulas", "Classes", "Estágio de docência em Laboratório de Transdutores, na UFSC, em 2012 e 2025. Minicurso de processamento de sinais biomédicos em 2013.",
+     "Teaching assistant in the Transducers Laboratory at UFSC, in 2012 and 2025. Short course on biomedical signal processing in 2013."),
+    ("Bancas", "Examining boards", "Seis bancas de TCC entre 2014 e 2026, na UFSC e no IFSC.", "Six undergraduate thesis boards from 2014 to 2026, at UFSC and IFSC."),
+    ("Revisão de artigos", "Peer review", "American Medical Informatics Association (AMIA), 2013 e 2014.", "American Medical Informatics Association (AMIA), 2013 and 2014."),
+)
+
+
 def brand(root):
     return "Jânio Anselmo"
 
 
 def tabs(t):
-    return (("index", "index.html", t("Projetos", "Projects")),
+    return (("index", "index.html", t("Início", "Home")),
             ("searcharticle", "searcharticle.html", "SearchArticle"),
             ("isfanalyzer", "isfanalyzer.html", "ISF Analyzer"),
             ("screenchurch", "screenchurch.html", "ScreenChurch"),
@@ -67,20 +114,38 @@ def pulse():
 
 
 def home(t, root):
-    rows = "".join(
-        f'<article><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></article>'
-        for name, url, pt, en, tag in PROJECTS)
+    def projects(items):
+        return '<div class="rows">' + "".join(
+            f'<article><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></article>'
+            for name, url, pt, en, tag in items) + "</div>"
+
+    def section(name, title, body):
+        return f'<section aria-labelledby="{name}"><h2 id="{name}">{title}</h2>{body}</section>'
+
+    def years(items):
+        return '<dl class="years">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
+
+    parts = (("projects", t("Projetos", "Projects")), ("research", t("Pesquisa", "Research")), ("papers", t("Publicações", "Publications")),
+             ("patents", t("Pedidos de patente", "Patent applications")), ("path", t("Trajetória", "Background")),
+             ("teaching", t("Ensino e avaliação", "Teaching and review")), ("cv", t("Currículo", "Résumé")))
+    title = dict(parts)
     return f"""<section class="head"><h1>Jânio Anselmo</h1>
-<p class="lead">{t('Engenheiro eletricista e doutorando na UFSC. Faço programas para simular, medir e organizar, e deixo o código aberto.',
-  'Electrical engineer and PhD student at UFSC, Brazil. I write programs to simulate, measure and organise, and I keep the code open.')}</p>
+<p class="lead">{t('Engenheiro eletricista, mestre e doutorando na UFSC. Projeto equipamentos eletrônicos, pesquiso campos elétricos pulsados e faço programas de código aberto.',
+  'Electrical engineer, MSc and PhD student at UFSC, Brazil. I design electronic equipment, study pulsed electric fields and write open-source programs.')}</p>
+<ul class="links">{links()}</ul>
 {pulse()}
 <p class="note">{t('A linha é um pulso com oscilação amortecida, calculado para esta página. É o tipo de sinal que o ISF Analyzer mede.',
   'The line is a pulse with damped ringing, computed for this page. It is the kind of signal that ISF Analyzer measures.')}</p></section>
-<section aria-labelledby="projects"><h2 id="projects">{t('Projetos', 'Projects')}</h2>
-<div class="rows">{rows}</div></section>
-<section aria-labelledby="cv"><h2 id="cv">{t('Currículo', 'Résumé')}</h2>
+<nav class="jump" aria-label="{t('Nesta página', 'On this page')}">{"".join(f'<a href="#{name}">{label}</a>' for name, label in parts)}</nav>
+{section("projects", title["projects"], projects(PROJECTS) + f'<h3 class="sub">{t("Continuados de outros autores", "Continued from other authors")}</h3>' + projects(SHARED))}
+{section("research", title["research"], rows((t(a, b), t(pt, en)) for a, b, pt, en in RESEARCH))}
+{section("papers", title["papers"], years(PAPERS))}
+{section("patents", title["patents"], years((year, t(pt, en)) for year, pt, en in PATENTS))}
+{section("path", title["path"], years((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH))}
+{section("teaching", title["teaching"], rows((t(a, b), t(pt, en)) for a, b, pt, en in TEACHING))}
+<section aria-labelledby="cv"><h2 id="cv">{title["cv"]}</h2>
 <p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
-<a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p></section>"""
+<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p></section>"""
 
 
 def rows(pairs):
