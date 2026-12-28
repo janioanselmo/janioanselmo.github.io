@@ -10,7 +10,6 @@ Site pessoal de Jânio Anselmo, no visual das páginas do Omphys. **No ar desde 
 - Imagem: só a do SearchArticle é foto de tela. Os desenhos do ISF Analyzer e do ScreenChurch são feitos em `source/content.py` e dizem isso na legenda.
 - Padrão das páginas de programa: abertura com imagem (`opening`), funções em cartões (`cards`), tabela (`specs`) e instalação. Letras pequenas, fundo branco com verde leve.
 - Mudar um texto ou incluir um projeto: editar `source/content.py` (português e inglês lado a lado) e rodar `python source/build.py`.
-- Standard for the program pages: opening with a picture (`opening`), functions in cards (`cards`), table (`specs`) and installation. Small type, white background with light green.
 - `docs/` é gerado, menos `docs/assets/`. O GitHub Pages publica a pasta `docs/` do ramo `main`.
 - Nada de senha, dado de cliente, defeito de segurança ou código de repositório privado.
 
@@ -23,5 +22,6 @@ Personal site of Jânio Anselmo, in the style of the Omphys pages. **Online sinc
 - Public personal projects only. Nothing from ENSA Tecnologia, which has its own site.
 - Images: only the SearchArticle one is a screenshot. The ISF Analyzer and ScreenChurch drawings are made in `source/content.py` and say so in the caption.
 - Change a text or add a project: edit `source/content.py` (Portuguese and English side by side) and run `python source/build.py`.
+- Standard for the program pages: opening with a picture (`opening`), functions in cards (`cards`), table (`specs`) and installation. Small type, white background with light green.
 - `docs/` is generated, except `docs/assets/`. GitHub Pages serves the `docs/` folder of `main`.
 - No passwords, customer data, security defects or code from private repositories.
