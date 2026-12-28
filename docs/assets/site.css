@@ -180,3 +180,23 @@ address { font-style: normal; margin-top: 1rem; }
 @media (min-width: 900px) { .page-index .head { grid-template-columns: 1fr minmax(0, 30rem); } .split { grid-template-columns: 1fr minmax(0, 30rem); } }
 @media (max-width: 899px) { .jump { position: static; } }
 @media (max-width: 520px) { .years div { grid-template-columns: 1fr; } }
+
+/* Padrão das páginas de programa */
+body:not(.page-index) main > section:not(.head) { padding-top: clamp(2.2rem, 4vw, 3.4rem); padding-bottom: clamp(2.2rem, 4vw, 3.4rem); }
+body:not(.page-index) main > section:nth-of-type(odd):not(.head) { background: var(--band); }
+.product-head { display: grid; gap: 2rem 3.5rem; align-items: center; }
+.head .tag { font: 600 .8rem var(--text); color: var(--link); margin-bottom: .5rem; }
+.scope > .art svg { width: 100%; }
+.shot img { border-radius: 14px; }
+pre { border-radius: 14px; background: var(--paper); margin-top: 1.2rem; font-size: .88rem; }
+.functions { display: grid; gap: 1.1rem; margin-top: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.functions article { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 1.1rem 1.2rem 1.2rem; }
+.functions h3, .steps h3, .boards h3 { font-size: 1rem; line-height: 1.3; letter-spacing: -.01em; }
+.functions p, .steps p, .boards p { margin-top: .3rem; font-size: .92rem; color: var(--ink-2); }
+.icon { width: 2.4rem; height: 2.4rem; padding: .5rem; margin-bottom: .7rem; border-radius: 10px; background: var(--band); fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.specs { margin-top: 1.2rem; max-width: 56rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); overflow: hidden; }
+.specs div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1.2rem; padding: .7rem 1.2rem; }
+.specs div + div { border-top: 1px solid var(--rule); }
+.specs dt { font-weight: 600; color: var(--link); }
+@media (min-width: 900px) { .product-head { grid-template-columns: 1fr minmax(0, 32rem); } }
+@media (max-width: 520px) { .specs div { grid-template-columns: 1fr; } }

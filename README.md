@@ -8,7 +8,9 @@ Site pessoal de Jânio Anselmo, no visual das páginas do Omphys. **No ar desde 
 - Páginas, em português e inglês: geral, SearchArticle, ISF Analyzer, ScreenChurch e OrganizeInvoices. O Omphys entra só na página geral, com ligação para o site dele.
 - Só projetos pessoais públicos. Nada da ENSA Tecnologia, que tem site próprio.
 - Imagem: só a do SearchArticle é foto de tela. Os desenhos do ISF Analyzer e do ScreenChurch são feitos em `source/content.py` e dizem isso na legenda.
+- Padrão das páginas de programa: abertura com imagem (`opening`), funções em cartões (`cards`), tabela (`specs`) e instalação. Letras pequenas, fundo branco com verde leve.
 - Mudar um texto ou incluir um projeto: editar `source/content.py` (português e inglês lado a lado) e rodar `python source/build.py`.
+- Standard for the program pages: opening with a picture (`opening`), functions in cards (`cards`), table (`specs`) and installation. Small type, white background with light green.
 - `docs/` é gerado, menos `docs/assets/`. O GitHub Pages publica a pasta `docs/` do ramo `main`.
 - Nada de senha, dado de cliente, defeito de segurança ou código de repositório privado.
 

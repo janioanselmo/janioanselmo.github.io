@@ -28,10 +28,11 @@
 <button class="theme" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div></div></header>
 <main id="main" tabindex="-1">
-<section class="head"><h1>Organize<wbr>Invoices</h1>
+<section class="head product-head"><div><p class="tag">organisation</p><h1>Organize<wbr>Invoices</h1>
 <p class="lead">Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.</p>
 <p class="actions"><a class="button" href="#install">Install</a>
-<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Code on GitHub</a></p></section>
+<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Code on GitHub</a></p></div>
+<figure class="scope"><div class="art"><svg viewBox="0 0 320 118" aria-hidden="true"><rect class="w" x="72" y="38" width="40" height="52" rx="3"/><path class="s" d="M79,50h26M79,58h20M79,66h26"/><rect class="w" x="82" y="30" width="40" height="52" rx="3"/><path class="s" d="M89,42h26M89,50h20M89,58h26"/><rect class="w" x="92" y="22" width="40" height="52" rx="3"/><path class="s" d="M99,34h26M99,42h20M99,50h26"/><path class="l" d="M148,58h22M163,51l8,7l-8,7"/><rect class="w" x="186" y="26" width="66" height="64" rx="3"/><path class="s" d="M186,42h66M186,58h66M186,74h66M208,26v64M230,26v64"/><rect class="g" x="186" y="26" width="66" height="16"/></svg></div></figure></section>
 <section aria-labelledby="folders"><h2 id="folders">How the folders look</h2>
 <pre tabindex="0"><code>Notas/
 ├── Entrada/        you put the PDFs here
@@ -41,10 +42,10 @@
 │   └── SEM_DATA/   no date found
 └── Relatorios/     spreadsheet and error log</code></pre>
 <p class="intro">The file name carries the date, the number and the issuer. The company and number above are made up.</p></section>
-<section aria-labelledby="does"><h2 id="does">What it does</h2><div class="rows"><article><h3>Reads the invoice</h3><p>Takes the issue date, number, issuer and CNPJ (company tax number) from the PDF, and checks the CNPJ digits.</p></article><article><h3>Reads scans too</h3><p>A scanned invoice goes through the text reader of Windows 10 or 11, on the computer itself, with no internet.</p></article><article><h3>Keeps your files</h3><p>Originals are copied, never deleted. A repeated invoice is not copied again and nothing is overwritten.</p></article><article><h3>Writes the spreadsheet</h3><p>One Excel report per run, with the earlier ones kept.</p></article></div></section>
+<section aria-labelledby="does"><h2 id="does">What it does</h2><div class="functions"><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg><h3>Reads the invoice</h3><p>Takes the issue date, number, issuer and CNPJ (company tax number) from the PDF, and checks the CNPJ digits.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg><h3>Reads scans too</h3><p>A scanned invoice goes through the text reader of Windows 10 or 11, on the computer itself, with no internet.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg><h3>Keeps your files</h3><p>Originals are copied, never deleted. A repeated invoice is not copied again and nothing is overwritten.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14.500h16M10 4v16"/></svg><h3>Writes the spreadsheet</h3><p>One Excel report per run, with the earlier ones kept.</p></article></div></section>
 <section aria-labelledby="status"><h2 id="status">What to check</h2>
 <p class="intro">Invoice layouts vary a lot, and the reading can be wrong. That is why each invoice gets a status.</p>
-<div class="rows"><article><h3>OK</h3><p>The issue date was found. For a scan, the access key also confirmed the reading. The number or the issuer may still be missing.</p></article><article><h3>REVISAR</h3><p>“Review”: the date is missing or a guess, or nothing confirms the reading of the scan. Check the invoice.</p></article><article><h3>ERRO</h3><p>“Error”: it could not be read. The file stays where it was and the reason goes to the report.</p></article></div></section>
+<dl class="specs"><div><dt>OK</dt><dd>The issue date was found. For a scan, the access key also confirmed the reading. The number or the issuer may still be missing.</dd></div><div><dt>REVISAR</dt><dd>“Review”: the date is missing or a guess, or nothing confirms the reading of the scan. Check the invoice.</dd></div><div><dt>ERRO</dt><dd>“Error”: it could not be read. The file stays where it was and the reason goes to the report.</dd></div></dl></section>
 <section aria-labelledby="install"><h2 id="install">Install</h2>
 <p class="intro">It needs Python 3 and Git. It runs in the terminal, with messages in Portuguese.</p>
 <pre tabindex="0"><code><span class="prompt">&gt;</span> git clone https://github.com/janioanselmo/OrganizeInvoices

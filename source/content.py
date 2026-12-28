@@ -195,15 +195,47 @@ def home(t, root):
 <a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""")}"""
 
 
-def rows(pairs):
-    return '<div class="rows">' + "".join(f"<article><h3>{name}</h3><p>{text}</p></article>" for name, text in pairs) + "</div>"
+# Ícones de linha, em uma grade de 24 por 24.
+ICONS = {
+    "join": "M9 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 8a6 6 0 1 1-6 6",
+    "alert": "M12 4l9 16H3zM12 10v5M12 17.500v.1",
+    "export": "M5 14v6h14v-6M12 15V4M8 8l4-4l4 4",
+    "check": "M6 3h9l4 4v14H6zM9 13l2.500 2.500L16 11",
+    "wave": "M3 12h4l2-7l4 14l3-9l1.500 2H21",
+    "chart": "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",
+    "compare": "M3 16c3 0 3-9 6-9s3 9 6 9s3-5 6-5M3 12h18",
+    "power": "M12 3v9M7 6.500a8 8 0 1 0 10 0",
+    "book": "M4 5c3-1 6-1 8 1c2-2 5-2 8-1v14c-3-1-6-1-8 1c-2-2-5-2-8-1zM12 6v14",
+    "text": "M5 6h14M5 10h14M5 14h9M5 18h6",
+    "image": "M3 5h18v14H3zM3 16l5-5l4 4l3-3l6 5M16 9v.1",
+    "layers": "M12 4l9 5l-9 5l-9-5zM3 14l9 5l9-5",
+    "screen": "M3 5h18v11H3zM9 20h6M12 16v4",
+    "save": "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6",
+    "scan": "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10",
+    "sheet": "M4 4h16v16H4zM4 9h16M4 14.500h16M10 4v16",
+}
 
 
-def opening(t, title, lead, repository):
-    return f"""<section class="head"><h1>{title}</h1>
+def cards(items, icons):
+    """Funções: ícone, nome e explicação."""
+    icons = icons.split()
+    assert len(icons) == len(items), icons
+    return '<div class="functions">' + "".join(
+        f'<article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[i]}"/></svg><h3>{name}</h3><p>{text}</p></article>'
+        for i, (name, text) in zip(icons, items)) + "</div>"
+
+
+def specs(pairs):
+    return '<dl class="specs">' + "".join(f"<div><dt>{name}</dt><dd>{text}</dd></div>" for name, text in pairs) + "</dl>"
+
+
+def opening(t, title, lead, repository, tag, picture, caption=""):
+    caption = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return f"""<section class="head product-head"><div><p class="tag">{tag}</p><h1>{title}</h1>
 <p class="lead">{lead}</p>
 <p class="actions"><a class="button" href="#install">{t('Instalar', 'Install')}</a>
-<a class="button quiet" href="{GITHUB}{repository}">{t('Código no GitHub', 'Code on GitHub')}</a></p></section>"""
+<a class="button quiet" href="{GITHUB}{repository}">{t('Código no GitHub', 'Code on GitHub')}</a></p></div>
+<figure class="scope">{picture}{caption}</figure></section>"""
 
 
 def install(t, needs, repository, start, after):
@@ -237,12 +269,13 @@ def searcharticle(t, root):
         (t("Confere o PDF", "Checks the PDF"),
          t("O arquivo só é salvo se for mesmo um PDF completo.", "The file is only saved when it is a complete PDF.")))
     return f"""{opening(t, "SearchArticle", t('Uma busca, oito bases de artigos científicos. Filtre por ano e autor, baixe os PDFs abertos e exporte a lista.',
-  'One search, eight sources of scientific articles. Filter by year and author, download open PDFs and export the list.'), "SearchArticle")}
+  'One search, eight sources of scientific articles. Filter by year and author, download open PDFs and export the list.'), "SearchArticle",
+  t('busca científica', 'scientific search'), art("SearchArticle"))}
 <section aria-labelledby="screen"><h2 id="screen">{t('Na tela', 'On screen')}</h2>
 <figure class="shot"><img src="{root}assets/searcharticle.webp" width="1098" height="658" alt="{t('Janela do SearchArticle com campos de palavra-chave, ano e autor, oito bases marcadas e a tabela de artigos encontrados.', 'SearchArticle window with keyword, year and author fields, eight sources ticked and the table of articles found.')}">
 <figcaption>{t('Busca real de 28/12/2026: “electroporation”, autor Kotnik, de 2010 a 2020. Vieram 35 artigos.', 'A real search on 28 December 2026: “electroporation”, author Kotnik, 2010 to 2020. It found 35 articles. The program is also in English.')}</figcaption></figure></section>
-<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
-<section aria-labelledby="sources"><h2 id="sources">{t('Onde ele busca', 'Where it looks')}</h2>{rows(sources)}</section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{cards(does, "join alert export check")}</section>
+<section aria-labelledby="sources"><h2 id="sources">{t('Onde ele busca', 'Where it looks')}</h2>{specs(sources)}</section>
 {install(t, t('Precisa do Python 3.10 ou mais novo e do Git.', 'It needs Python 3.10 or newer, and Git.'),
   "SearchArticle", "python searchArticle.py",
   t('Licença MIT. O programa não envia o seu e-mail a nenhuma base, a não ser que você o informe.',
@@ -300,15 +333,14 @@ def isfanalyzer(t, root):
     label = t("Oscilação que diminui com o tempo, com seis cristas marcadas; uma curva passa pelas três últimas.",
               "Ringing that fades with time, with six crests marked; a curve passes through the last three.")
     return f"""{opening(t, "ISF Analyzer", t('Abre os arquivos .ISF dos osciloscópios Tektronix e mede pulsos, oscilação e ressonância.',
-  'Opens the .ISF files of Tektronix oscilloscopes and measures pulses, ringing and resonance.'), "ISFAnalyzer")}
-<section aria-labelledby="idea"><h2 id="idea">{t('Do sinal ao decaimento', 'From signal to decay')}</h2>
-<figure class="shot">{ringdown(label)}
-<figcaption>{t('Desenho calculado para esta página, não uma medição. O programa marca as cristas, usa as três últimas, se você não escolher outras, e passa por elas a curva do decaimento.',
-  'Drawing computed for this page, not a measurement. The program marks the crests, uses the last three unless you choose others, and runs the decay curve through them.')}</figcaption></figure></section>
+  'Opens the .ISF files of Tektronix oscilloscopes and measures pulses, ringing and resonance.'), "ISFAnalyzer",
+  t('medição', 'measurement'), ringdown(label),
+  t('Desenho calculado para esta página, não uma medição. O programa marca as cristas, usa as três últimas, se você não escolher outras, e passa por elas a curva do decaimento.',
+    'Drawing computed for this page, not a measurement. The program marks the crests, uses the last three unless you choose others, and runs the decay curve through them.'))}
 <section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>
 <p class="intro">{t('Carregue um ou vários arquivos, ou um .ZIP com as pastas do ensaio.', 'Load one or more files, or a .ZIP with the folders of the experiment.')}</p>
-{rows(does)}</section>
-<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{rows(limits)}</section>
+{cards(does, "wave chart compare power export")}</section>
+<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{specs(limits)}</section>
 {install(t, t('Precisa do Python 3 e do Git. Abre no navegador e roda no seu computador.', 'It needs Python 3 and Git. It opens in the browser and runs on your computer.'),
   "ISFAnalyzer", "streamlit run app.py",
   t('No Windows, depois do <code>git clone</code>, o arquivo <code>run_windows.bat</code> instala o resto e abre o programa. Licença MIT.',
@@ -350,16 +382,17 @@ def organizeinvoices(t, root):
 │   └── SEM_DATA/   no date found
 └── Relatorios/     spreadsheet and error log""")
     return f"""{opening(t, "Organize<wbr>Invoices", t('Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.',
-  'Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.'), "OrganizeInvoices")}
+  'Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.'), "OrganizeInvoices",
+  t('organização', 'organisation'), art("OrganizeInvoices"))}
 <section aria-labelledby="folders"><h2 id="folders">{t('Como as pastas ficam', 'How the folders look')}</h2>
 <pre tabindex="0"><code>{tree}</code></pre>
 <p class="intro">{t('O nome do arquivo traz a data, o número e o emitente. A empresa e o número acima são inventados.',
   'The file name carries the date, the number and the issuer. The company and number above are made up.')}</p></section>
-<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{cards(does, "text scan save sheet")}</section>
 <section aria-labelledby="status"><h2 id="status">{t('O que conferir', 'What to check')}</h2>
 <p class="intro">{t('Os modelos de nota variam muito, e a leitura pode errar. Por isso cada nota sai com uma situação.',
   'Invoice layouts vary a lot, and the reading can be wrong. That is why each invoice gets a status.')}</p>
-{rows(status)}</section>
+{specs(status)}</section>
 {install(t, t('Precisa do Python 3 e do Git. Roda no terminal, com mensagens em português.', 'It needs Python 3 and Git. It runs in the terminal, with messages in Portuguese.'),
   "OrganizeInvoices", "python OrganizeInvoices.py",
   t('A primeira execução cria as pastas. Ponha os PDFs em <code>Notas/Entrada</code> e rode de novo. Para ler notas digitalizadas é preciso ter o idioma Português (Brasil) no Windows. Licença MIT.',
@@ -412,13 +445,12 @@ def screenchurch(t, root):
            "The lyrics search needs internet and cannot always load the result.")),
         (t("Idioma", "Language"), t("As telas são só em português.", "The screens are in Portuguese only.")))
     return f"""{opening(t, "ScreenChurch", t('Projeção para igrejas: letras, Bíblia, imagens e vídeos. O público só vê o que você envia ao telão.',
-  'Projection for churches: lyrics, Bible, pictures and videos. The audience only sees what you send to the output.'), "ScreenChurchProject")}
-<section aria-labelledby="idea"><h2 id="idea">{t('Primeiro a prévia', 'Preview first')}</h2>
-<figure class="shot">{two_screens(t)}
-<figcaption>{t('Esquema, não uma tela do programa. Prepare o próximo conteúdo na prévia; o telão só muda quando você envia.',
-  'Diagram, not a screen of the program. Prepare the next content in the preview; the output only changes when you send it.')}</figcaption></figure></section>
-<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
-<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{rows(limits)}</section>
+  'Projection for churches: lyrics, Bible, pictures and videos. The audience only sees what you send to the output.'), "ScreenChurchProject",
+  t('projeção', 'projection'), two_screens(t),
+  t('Esquema, não uma tela do programa. Prepare o próximo conteúdo na prévia; o telão só muda quando você envia.',
+    'Diagram, not a screen of the program. Prepare the next content in the preview; the output only changes when you send it.'))}
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{cards(does, "text book image layers screen save")}</section>
+<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{specs(limits)}</section>
 <section aria-labelledby="install"><h2 id="install">{t('Instalar', 'Install')}</h2>
 <p class="intro">{t('Para Windows 10 ou 11 de 64 bits. Instale antes o <a href="https://www.videolan.org/vlc/">VLC de 64 bits</a>. Não precisa de Python nem de administrador.',
   'For 64-bit Windows 10 or 11. Install the <a href="https://www.videolan.org/vlc/">64-bit VLC</a> first. No Python and no administrator rights needed.')}</p>

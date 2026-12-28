@@ -28,10 +28,11 @@
 <button class="theme" type="button" aria-label="Mudar entre claro e escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div></div></header>
 <main id="main" tabindex="-1">
-<section class="head"><h1>Organize<wbr>Invoices</h1>
+<section class="head product-head"><div><p class="tag">organização</p><h1>Organize<wbr>Invoices</h1>
 <p class="lead">Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.</p>
 <p class="actions"><a class="button" href="#install">Instalar</a>
-<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Código no GitHub</a></p></section>
+<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Código no GitHub</a></p></div>
+<figure class="scope"><div class="art"><svg viewBox="0 0 320 118" aria-hidden="true"><rect class="w" x="72" y="38" width="40" height="52" rx="3"/><path class="s" d="M79,50h26M79,58h20M79,66h26"/><rect class="w" x="82" y="30" width="40" height="52" rx="3"/><path class="s" d="M89,42h26M89,50h20M89,58h26"/><rect class="w" x="92" y="22" width="40" height="52" rx="3"/><path class="s" d="M99,34h26M99,42h20M99,50h26"/><path class="l" d="M148,58h22M163,51l8,7l-8,7"/><rect class="w" x="186" y="26" width="66" height="64" rx="3"/><path class="s" d="M186,42h66M186,58h66M186,74h66M208,26v64M230,26v64"/><rect class="g" x="186" y="26" width="66" height="16"/></svg></div></figure></section>
 <section aria-labelledby="folders"><h2 id="folders">Como as pastas ficam</h2>
 <pre tabindex="0"><code>Notas/
 ├── Entrada/        você põe os PDFs aqui
@@ -41,10 +42,10 @@
 │   └── SEM_DATA/   sem data encontrada
 └── Relatorios/     planilha e registro de erros</code></pre>
 <p class="intro">O nome do arquivo traz a data, o número e o emitente. A empresa e o número acima são inventados.</p></section>
-<section aria-labelledby="does"><h2 id="does">O que ele faz</h2><div class="rows"><article><h3>Lê a nota</h3><p>Tira do PDF a data de emissão, o número, o emitente e o CNPJ, e confere os dígitos do CNPJ.</p></article><article><h3>Lê também a imagem</h3><p>Nota digitalizada passa pelo leitor de texto do Windows 10 ou 11, no próprio computador, sem internet.</p></article><article><h3>Preserva os arquivos</h3><p>Os originais são copiados, nunca apagados. Nota repetida não é copiada de novo e nada é sobrescrito.</p></article><article><h3>Gera a planilha</h3><p>Um relatório em Excel a cada execução, com os anteriores guardados.</p></article></div></section>
+<section aria-labelledby="does"><h2 id="does">O que ele faz</h2><div class="functions"><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg><h3>Lê a nota</h3><p>Tira do PDF a data de emissão, o número, o emitente e o CNPJ, e confere os dígitos do CNPJ.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg><h3>Lê também a imagem</h3><p>Nota digitalizada passa pelo leitor de texto do Windows 10 ou 11, no próprio computador, sem internet.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg><h3>Preserva os arquivos</h3><p>Os originais são copiados, nunca apagados. Nota repetida não é copiada de novo e nada é sobrescrito.</p></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 14.500h16M10 4v16"/></svg><h3>Gera a planilha</h3><p>Um relatório em Excel a cada execução, com os anteriores guardados.</p></article></div></section>
 <section aria-labelledby="status"><h2 id="status">O que conferir</h2>
 <p class="intro">Os modelos de nota variam muito, e a leitura pode errar. Por isso cada nota sai com uma situação.</p>
-<div class="rows"><article><h3>OK</h3><p>A data de emissão foi encontrada. Em nota digitalizada, a chave de acesso também confirmou a leitura. O número ou o emitente ainda podem faltar.</p></article><article><h3>REVISAR</h3><p>Falta a data, ela é um palpite, ou nada confirma a leitura da imagem. Confira a nota.</p></article><article><h3>ERRO</h3><p>Não deu para ler. O arquivo fica onde estava e o motivo vai para o relatório.</p></article></div></section>
+<dl class="specs"><div><dt>OK</dt><dd>A data de emissão foi encontrada. Em nota digitalizada, a chave de acesso também confirmou a leitura. O número ou o emitente ainda podem faltar.</dd></div><div><dt>REVISAR</dt><dd>Falta a data, ela é um palpite, ou nada confirma a leitura da imagem. Confira a nota.</dd></div><div><dt>ERRO</dt><dd>Não deu para ler. O arquivo fica onde estava e o motivo vai para o relatório.</dd></div></dl></section>
 <section aria-labelledby="install"><h2 id="install">Instalar</h2>
 <p class="intro">Precisa do Python 3 e do Git. Roda no terminal, com mensagens em português.</p>
 <pre tabindex="0"><code><span class="prompt">&gt;</span> git clone https://github.com/janioanselmo/OrganizeInvoices
