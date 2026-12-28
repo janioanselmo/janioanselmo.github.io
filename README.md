@@ -1,0 +1,25 @@
+# janioanselmo.github.io
+
+## PT-BR
+
+Site pessoal de Jânio Anselmo, no visual das páginas do Omphys. **No ar desde 28/12/2026:** <https://janioanselmo.github.io/>
+
+- Ver: abrir `docs/index.html` no navegador.
+- Páginas, em português e inglês: geral, SearchArticle, ISF Analyzer, ScreenChurch e OrganizeInvoices. O Omphys entra só na página geral, com ligação para o site dele.
+- Só projetos pessoais públicos. Nada da ENSA Tecnologia, que tem site próprio.
+- Imagem: só a do SearchArticle é foto de tela. Os desenhos do ISF Analyzer e do ScreenChurch são feitos em `source/content.py` e dizem isso na legenda.
+- Mudar um texto ou incluir um projeto: editar `source/content.py` (português e inglês lado a lado) e rodar `python source/build.py`.
+- `docs/` é gerado, menos `docs/assets/`. O GitHub Pages publica a pasta `docs/` do ramo `main`.
+- Nada de senha, dado de cliente, defeito de segurança ou código de repositório privado.
+
+## English
+
+Personal site of Jânio Anselmo, in the style of the Omphys pages. **Online since 28 December 2026:** <https://janioanselmo.github.io/>
+
+- View: open `docs/index.html` in the browser.
+- Pages, in Portuguese and English: general, SearchArticle, ISF Analyzer, ScreenChurch and OrganizeInvoices. Omphys appears only on the general page, with a link to its own site.
+- Public personal projects only. Nothing from ENSA Tecnologia, which has its own site.
+- Images: only the SearchArticle one is a screenshot. The ISF Analyzer and ScreenChurch drawings are made in `source/content.py` and say so in the caption.
+- Change a text or add a project: edit `source/content.py` (Portuguese and English side by side) and run `python source/build.py`.
+- `docs/` is generated, except `docs/assets/`. GitHub Pages serves the `docs/` folder of `main`.
+- No passwords, customer data, security defects or code from private repositories.

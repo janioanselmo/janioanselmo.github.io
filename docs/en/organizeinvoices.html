@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OrganizeInvoices: invoices in order</title>
+<meta name="description" content="Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.">
+<link rel="canonical" href="https://janioanselmo.github.io/en/organizeinvoices.html">
+<link rel="alternate" hreflang="pt" href="https://janioanselmo.github.io/organizeinvoices.html">
+<meta property="og:title" content="OrganizeInvoices: invoices in order">
+<meta property="og:description" content="Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janioanselmo.github.io/en/organizeinvoices.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'auto'}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-organizeinvoices">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-row">
+<a class="brand" href="index.html">Jânio Anselmo</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+<nav id="tabs" class="tabs" aria-label="Main"><a href="index.html">Projects</a><a href="searcharticle.html">SearchArticle</a><a href="isfanalyzer.html">ISF Analyzer</a><a href="screenchurch.html">ScreenChurch</a><a href="organizeinvoices.html" aria-current="page">OrganizeInvoices</a></nav>
+<div class="tools">
+<a href="../organizeinvoices.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+<button class="theme" type="button" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1">
+<section class="head"><h1>Organize<wbr>Invoices</h1>
+<p class="lead">Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.</p>
+<p class="actions"><a class="button" href="#install">Install</a>
+<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Code on GitHub</a></p></section>
+<section aria-labelledby="folders"><h2 id="folders">How the folders look</h2>
+<pre tabindex="0"><code>Notas/
+├── Entrada/        you put the PDFs here
+├── Organizadas/
+│   ├── 2026/2026-03/
+│   │   └── 2026-03-15_NF_1234_EMPRESA_EXEMPLO_001.pdf
+│   └── SEM_DATA/   no date found
+└── Relatorios/     spreadsheet and error log</code></pre>
+<p class="intro">The file name carries the date, the number and the issuer. The company and number above are made up.</p></section>
+<section aria-labelledby="does"><h2 id="does">What it does</h2><div class="rows"><article><h3>Reads the invoice</h3><p>Takes the issue date, number, issuer and CNPJ (company tax number) from the PDF, and checks the CNPJ digits.</p></article><article><h3>Reads scans too</h3><p>A scanned invoice goes through the text reader of Windows 10 or 11, on the computer itself, with no internet.</p></article><article><h3>Keeps your files</h3><p>Originals are copied, never deleted. A repeated invoice is not copied again and nothing is overwritten.</p></article><article><h3>Writes the spreadsheet</h3><p>One Excel report per run, with the earlier ones kept.</p></article></div></section>
+<section aria-labelledby="status"><h2 id="status">What to check</h2>
+<p class="intro">Invoice layouts vary a lot, and the reading can be wrong. That is why each invoice gets a status.</p>
+<div class="rows"><article><h3>OK</h3><p>The issue date was found. For a scan, the access key also confirmed the reading. The number or the issuer may still be missing.</p></article><article><h3>REVISAR</h3><p>“Review”: the date is missing or a guess, or nothing confirms the reading of the scan. Check the invoice.</p></article><article><h3>ERRO</h3><p>“Error”: it could not be read. The file stays where it was and the reason goes to the report.</p></article></div></section>
+<section aria-labelledby="install"><h2 id="install">Install</h2>
+<p class="intro">It needs Python 3 and Git. It runs in the terminal, with messages in Portuguese.</p>
+<pre tabindex="0"><code><span class="prompt">&gt;</span> git clone https://github.com/janioanselmo/OrganizeInvoices
+<span class="prompt">&gt;</span> cd OrganizeInvoices
+<span class="prompt">&gt;</span> pip install -r requirements.txt
+<span class="prompt">&gt;</span> python OrganizeInvoices.py</code></pre>
+<p class="intro">The first run creates the folders. Put the PDFs in <code>Notas/Entrada</code> and run it again. Reading scans requires the Portuguese (Brazil) language in Windows. MIT licence.</p></section>
+</main>
+<footer class="foot"><div class="foot-grid"><div><p class="foot-brand">Jânio Anselmo</p>
+<p>Electrical engineer, Brazil</p></div>
+<div><h2>Contact</h2><ul><li><a href="https://github.com/janioanselmo">GitHub</a></li><li><a href="https://www.linkedin.com/in/janioanselmo/">LinkedIn</a></li><li><a href="https://orcid.org/0009-0000-3784-0204">ORCID</a></li><li><a href="http://lattes.cnpq.br/7241993755823632">Lattes</a></li></ul></div>
+<div><h2>This site</h2>
+<p>No cookies, no trackers, nothing loaded from other servers.
+Typeface: Red Hat, <a href="../assets/OFL.txt">SIL Open Font License</a>.</p></div></div></footer>
+</body>
+</html>

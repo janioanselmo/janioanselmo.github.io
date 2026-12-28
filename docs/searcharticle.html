@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SearchArticle: busca de artigos científicos</title>
+<meta name="description" content="Busca artigos científicos em oito bases de uma vez, com CSV, BibTeX e PDFs abertos.">
+<link rel="canonical" href="https://janioanselmo.github.io/searcharticle.html">
+<link rel="alternate" hreflang="en" href="https://janioanselmo.github.io/en/searcharticle.html">
+<meta property="og:title" content="SearchArticle: busca de artigos científicos">
+<meta property="og:description" content="Busca artigos científicos em oito bases de uma vez, com CSV, BibTeX e PDFs abertos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janioanselmo.github.io/searcharticle.html"><meta property="og:image" content="https://janioanselmo.github.io/assets/searcharticle.webp">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'auto'}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-searcharticle">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><div class="top-row">
+<a class="brand" href="index.html">Jânio Anselmo</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+<nav id="tabs" class="tabs" aria-label="Principal"><a href="index.html">Projetos</a><a href="searcharticle.html" aria-current="page">SearchArticle</a><a href="isfanalyzer.html">ISF Analyzer</a><a href="screenchurch.html">ScreenChurch</a><a href="organizeinvoices.html">OrganizeInvoices</a></nav>
+<div class="tools">
+<a href="en/searcharticle.html" hreflang="en" lang="en">English</a>
+<button class="theme" type="button" aria-label="Mudar entre claro e escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1">
+<section class="head"><h1>SearchArticle</h1>
+<p class="lead">Uma busca, oito bases de artigos científicos. Filtre por ano e autor, baixe os PDFs abertos e exporte a lista.</p>
+<p class="actions"><a class="button" href="#install">Instalar</a>
+<a class="button quiet" href="https://github.com/janioanselmo/SearchArticle">Código no GitHub</a></p></section>
+<section aria-labelledby="screen"><h2 id="screen">Na tela</h2>
+<figure class="shot"><img src="assets/searcharticle.webp" width="1098" height="658" alt="Janela do SearchArticle com campos de palavra-chave, ano e autor, oito bases marcadas e a tabela de artigos encontrados.">
+<figcaption>Busca real de 28/12/2026: “electroporation”, autor Kotnik, de 2010 a 2020. Vieram 35 artigos.</figcaption></figure></section>
+<section aria-labelledby="does"><h2 id="does">O que ele faz</h2><div class="rows"><article><h3>Junta os repetidos</h3><p>O mesmo artigo em várias bases aparece uma vez, com o PDF aberto quando alguma delas tem.</p></article><article><h3>Diz o que faltou</h3><p>A base que não respondeu aparece no rodapé, com o motivo. Uma busca incompleta nunca parece completa.</p></article><article><h3>Exporta para a sua referência</h3><p>CSV que o Excel abre com acentos e BibTeX com chaves únicas, na ordem da tela.</p></article><article><h3>Confere o PDF</h3><p>O arquivo só é salvo se for mesmo um PDF completo.</p></article></div></section>
+<section aria-labelledby="sources"><h2 id="sources">Onde ele busca</h2><div class="rows"><article><h3>OpenAlex, Crossref</h3><p>Metadados, DOI e licenças de todas as áreas</p></article><article><h3>PubMed, Europe PMC</h3><p>Literatura biomédica</p></article><article><h3>arXiv</h3><p>Preprints, com PDF direto</p></article><article><h3>DOAJ, CORE</h3><p>Periódicos e repositórios de acesso aberto</p></article><article><h3>Semantic Scholar</h3><p>Artigos por relevância; sem chave própria, costuma recusar por limite de uso</p></article></div></section>
+<section aria-labelledby="install"><h2 id="install">Instalar</h2>
+<p class="intro">Precisa do Python 3.10 ou mais novo e do Git.</p>
+<pre tabindex="0"><code><span class="prompt">&gt;</span> git clone https://github.com/janioanselmo/SearchArticle
+<span class="prompt">&gt;</span> cd SearchArticle
+<span class="prompt">&gt;</span> pip install -r requirements.txt
+<span class="prompt">&gt;</span> python searchArticle.py</code></pre>
+<p class="intro">Licença MIT. O programa não envia o seu e-mail a nenhuma base, a não ser que você o informe.</p></section>
+</main>
+<footer class="foot"><div class="foot-grid"><div><p class="foot-brand">Jânio Anselmo</p>
+<p>Engenheiro eletricista, CREA/SC 074576-3</p></div>
+<div><h2>Contato</h2><ul><li><a href="https://github.com/janioanselmo">GitHub</a></li><li><a href="https://www.linkedin.com/in/janioanselmo/">LinkedIn</a></li><li><a href="https://orcid.org/0009-0000-3784-0204">ORCID</a></li><li><a href="http://lattes.cnpq.br/7241993755823632">Lattes</a></li></ul></div>
+<div><h2>Este site</h2>
+<p>Sem cookies, sem rastreadores e sem nada carregado de outros servidores.
+Fonte: Red Hat, <a href="assets/OFL.txt">SIL Open Font License</a>.</p></div></div></footer>
+</body>
+</html>

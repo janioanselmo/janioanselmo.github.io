@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OrganizeInvoices: notas fiscais em ordem</title>
+<meta name="description" content="Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.">
+<link rel="canonical" href="https://janioanselmo.github.io/organizeinvoices.html">
+<link rel="alternate" hreflang="en" href="https://janioanselmo.github.io/en/organizeinvoices.html">
+<meta property="og:title" content="OrganizeInvoices: notas fiscais em ordem">
+<meta property="og:description" content="Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janioanselmo.github.io/organizeinvoices.html">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'auto'}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-organizeinvoices">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><div class="top-row">
+<a class="brand" href="index.html">Jânio Anselmo</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+<nav id="tabs" class="tabs" aria-label="Principal"><a href="index.html">Projetos</a><a href="searcharticle.html">SearchArticle</a><a href="isfanalyzer.html">ISF Analyzer</a><a href="screenchurch.html">ScreenChurch</a><a href="organizeinvoices.html" aria-current="page">OrganizeInvoices</a></nav>
+<div class="tools">
+<a href="en/organizeinvoices.html" hreflang="en" lang="en">English</a>
+<button class="theme" type="button" aria-label="Mudar entre claro e escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1">
+<section class="head"><h1>Organize<wbr>Invoices</h1>
+<p class="lead">Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.</p>
+<p class="actions"><a class="button" href="#install">Instalar</a>
+<a class="button quiet" href="https://github.com/janioanselmo/OrganizeInvoices">Código no GitHub</a></p></section>
+<section aria-labelledby="folders"><h2 id="folders">Como as pastas ficam</h2>
+<pre tabindex="0"><code>Notas/
+├── Entrada/        você põe os PDFs aqui
+├── Organizadas/
+│   ├── 2026/2026-03/
+│   │   └── 2026-03-15_NF_1234_EMPRESA_EXEMPLO_001.pdf
+│   └── SEM_DATA/   sem data encontrada
+└── Relatorios/     planilha e registro de erros</code></pre>
+<p class="intro">O nome do arquivo traz a data, o número e o emitente. A empresa e o número acima são inventados.</p></section>
+<section aria-labelledby="does"><h2 id="does">O que ele faz</h2><div class="rows"><article><h3>Lê a nota</h3><p>Tira do PDF a data de emissão, o número, o emitente e o CNPJ, e confere os dígitos do CNPJ.</p></article><article><h3>Lê também a imagem</h3><p>Nota digitalizada passa pelo leitor de texto do Windows 10 ou 11, no próprio computador, sem internet.</p></article><article><h3>Preserva os arquivos</h3><p>Os originais são copiados, nunca apagados. Nota repetida não é copiada de novo e nada é sobrescrito.</p></article><article><h3>Gera a planilha</h3><p>Um relatório em Excel a cada execução, com os anteriores guardados.</p></article></div></section>
+<section aria-labelledby="status"><h2 id="status">O que conferir</h2>
+<p class="intro">Os modelos de nota variam muito, e a leitura pode errar. Por isso cada nota sai com uma situação.</p>
+<div class="rows"><article><h3>OK</h3><p>A data de emissão foi encontrada. Em nota digitalizada, a chave de acesso também confirmou a leitura. O número ou o emitente ainda podem faltar.</p></article><article><h3>REVISAR</h3><p>Falta a data, ela é um palpite, ou nada confirma a leitura da imagem. Confira a nota.</p></article><article><h3>ERRO</h3><p>Não deu para ler. O arquivo fica onde estava e o motivo vai para o relatório.</p></article></div></section>
+<section aria-labelledby="install"><h2 id="install">Instalar</h2>
+<p class="intro">Precisa do Python 3 e do Git. Roda no terminal, com mensagens em português.</p>
+<pre tabindex="0"><code><span class="prompt">&gt;</span> git clone https://github.com/janioanselmo/OrganizeInvoices
+<span class="prompt">&gt;</span> cd OrganizeInvoices
+<span class="prompt">&gt;</span> pip install -r requirements.txt
+<span class="prompt">&gt;</span> python OrganizeInvoices.py</code></pre>
+<p class="intro">A primeira execução cria as pastas. Ponha os PDFs em <code>Notas/Entrada</code> e rode de novo. Para ler notas digitalizadas é preciso ter o idioma Português (Brasil) no Windows. Licença MIT.</p></section>
+</main>
+<footer class="foot"><div class="foot-grid"><div><p class="foot-brand">Jânio Anselmo</p>
+<p>Engenheiro eletricista, CREA/SC 074576-3</p></div>
+<div><h2>Contato</h2><ul><li><a href="https://github.com/janioanselmo">GitHub</a></li><li><a href="https://www.linkedin.com/in/janioanselmo/">LinkedIn</a></li><li><a href="https://orcid.org/0009-0000-3784-0204">ORCID</a></li><li><a href="http://lattes.cnpq.br/7241993755823632">Lattes</a></li></ul></div>
+<div><h2>Este site</h2>
+<p>Sem cookies, sem rastreadores e sem nada carregado de outros servidores.
+Fonte: Red Hat, <a href="assets/OFL.txt">SIL Open Font License</a>.</p></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+"""Textos do site pessoal. Um projeto novo: uma linha em PROJECTS e, se quiser, uma página."""
+import math
+from collections import namedtuple
+
+ADDRESS = "https://janioanselmo.github.io/"
+GITHUB = "https://github.com/janioanselmo/"
+Page = namedtuple("Page", "name title description main image", defaults=[""])
+
+PEOPLE = (
+    ("GitHub", "https://github.com/janioanselmo"),
+    ("LinkedIn", "https://www.linkedin.com/in/janioanselmo/"),
+    ("ORCID", "https://orcid.org/0009-0000-3784-0204"),
+    ("Lattes", "http://lattes.cnpq.br/7241993755823632"),
+)
+
+# nome, endereço, texto em português, texto em inglês, o que é usado
+PROJECTS = (
+    ("Omphys", "https://janioanselmo.github.io/Omphys/",
+     "Simulação multifísica por elementos finitos: o problema é descrito num arquivo de texto.",
+     "Multiphysics simulation with finite elements: the problem is described in a text file.", "Python, FEniCSx"),
+    ("SearchArticle", "searcharticle.html",
+     "Busca artigos científicos em oito bases de uma vez e exporta em CSV e BibTeX.",
+     "Searches eight sources of scientific articles at once and exports to CSV and BibTeX.", "Python, Tkinter"),
+    ("ISF Analyzer", "isfanalyzer.html",
+     "Lê as formas de onda de osciloscópios Tektronix e mede pulsos, oscilação e ressonância.",
+     "Reads waveforms of Tektronix oscilloscopes and measures pulses, ringing and resonance.", "Python, Streamlit"),
+    ("ScreenChurch", "screenchurch.html",
+     "Projeção para igrejas: letras, Bíblia, imagens e vídeos, com prévia antes de ir ao ar.",
+     "Projection for churches: lyrics, Bible, pictures and videos, with a preview before going live.", "Python, PyQt5, VLC"),
+    ("OrganizeInvoices", "organizeinvoices.html",
+     "Lê notas fiscais em PDF, organiza por data e gera uma planilha.",
+     "Reads Brazilian invoices in PDF, files them by date and writes a spreadsheet.", "Python"),
+)
+
+
+def brand(root):
+    return "Jânio Anselmo"
+
+
+def tabs(t):
+    return (("index", "index.html", t("Projetos", "Projects")),
+            ("searcharticle", "searcharticle.html", "SearchArticle"),
+            ("isfanalyzer", "isfanalyzer.html", "ISF Analyzer"),
+            ("screenchurch", "screenchurch.html", "ScreenChurch"),
+            ("organizeinvoices", "organizeinvoices.html", "OrganizeInvoices"))
+
+
+def links():
+    return "".join(f'<li><a href="{url}">{name}</a></li>' for name, url in PEOPLE)
+
+
+def footer(t, root):
+    return f"""<div><p class="foot-brand">Jânio Anselmo</p>
+<p>{t('Engenheiro eletricista, CREA/SC 074576-3', 'Electrical engineer, Brazil')}</p></div>
+<div><h2>{t('Contato', 'Contact')}</h2><ul>{links()}</ul></div>
+<div><h2>{t('Este site', 'This site')}</h2>
+<p>{t('Sem cookies, sem rastreadores e sem nada carregado de outros servidores.', 'No cookies, no trackers, nothing loaded from other servers.')}
+{t('Fonte', 'Typeface')}: Red Hat, <a href="{root}assets/OFL.txt">SIL Open Font License</a>.</p></div>"""
+
+
+def pulse():
+    """Pulso retangular cuja subida e descida oscilam e se amortecem: a curva é calculada, não desenhada."""
+    def ring(x):
+        return 0 if x < 0 else 1 - math.exp(-x / 38) * math.cos(2 * math.pi * x / 27)
+    points = " ".join(f"{x},{200 - 105 * (ring(x - 330) - ring(x - 640)):.1f}" for x in range(0, 1201, 2))
+    return f'<svg class="pulse" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path d="M{points}"/></svg>'
+
+
+def home(t, root):
+    rows = "".join(
+        f'<article><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></article>'
+        for name, url, pt, en, tag in PROJECTS)
+    return f"""<section class="head"><h1>Jânio Anselmo</h1>
+<p class="lead">{t('Engenheiro eletricista e doutorando na UFSC. Faço programas para simular, medir e organizar, e deixo o código aberto.',
+  'Electrical engineer and PhD student at UFSC, Brazil. I write programs to simulate, measure and organise, and I keep the code open.')}</p>
+{pulse()}
+<p class="note">{t('A linha é um pulso com oscilação amortecida, calculado para esta página. É o tipo de sinal que o ISF Analyzer mede.',
+  'The line is a pulse with damped ringing, computed for this page. It is the kind of signal that ISF Analyzer measures.')}</p></section>
+<section aria-labelledby="projects"><h2 id="projects">{t('Projetos', 'Projects')}</h2>
+<div class="rows">{rows}</div></section>
+<section aria-labelledby="cv"><h2 id="cv">{t('Currículo', 'Résumé')}</h2>
+<p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
+<a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p></section>"""
+
+
+def rows(pairs):
+    return '<div class="rows">' + "".join(f"<article><h3>{name}</h3><p>{text}</p></article>" for name, text in pairs) + "</div>"
+
+
+def opening(t, title, lead, repository):
+    return f"""<section class="head"><h1>{title}</h1>
+<p class="lead">{lead}</p>
+<p class="actions"><a class="button" href="#install">{t('Instalar', 'Install')}</a>
+<a class="button quiet" href="{GITHUB}{repository}">{t('Código no GitHub', 'Code on GitHub')}</a></p></section>"""
+
+
+def install(t, needs, repository, start, after):
+    return f"""<section aria-labelledby="install"><h2 id="install">{t('Instalar', 'Install')}</h2>
+<p class="intro">{needs}</p>
+<pre tabindex="0"><code><span class="prompt">&gt;</span> git clone {GITHUB}{repository}
+<span class="prompt">&gt;</span> cd {repository}
+<span class="prompt">&gt;</span> pip install -r requirements.txt
+<span class="prompt">&gt;</span> {start}</code></pre>
+<p class="intro">{after}</p></section>"""
+
+
+def searcharticle(t, root):
+    sources = (
+        ("OpenAlex, Crossref", t("Metadados, DOI e licenças de todas as áreas", "Metadata, DOI and licences from every field")),
+        ("PubMed, Europe PMC", t("Literatura biomédica", "Biomedical literature")),
+        ("arXiv", t("Preprints, com PDF direto", "Preprints, with direct PDF")),
+        ("DOAJ, CORE", t("Periódicos e repositórios de acesso aberto", "Open-access journals and repositories")),
+        ("Semantic Scholar", t("Artigos por relevância; sem chave própria, costuma recusar por limite de uso",
+                               "Articles by relevance; without a key of your own it often refuses for rate limits")))
+    does = (
+        (t("Junta os repetidos", "Joins duplicates"),
+         t("O mesmo artigo em várias bases aparece uma vez, com o PDF aberto quando alguma delas tem.",
+           "The same article from several sources shows once, with the open PDF when any of them has it.")),
+        (t("Diz o que faltou", "Says what is missing"),
+         t("A base que não respondeu aparece no rodapé, com o motivo. Uma busca incompleta nunca parece completa.",
+           "A source that did not answer is named in the footer, with the reason. An incomplete search never looks complete.")),
+        (t("Exporta para a sua referência", "Exports to your references"),
+         t("CSV que o Excel abre com acentos e BibTeX com chaves únicas, na ordem da tela.",
+           "CSV that Excel opens with accents, and BibTeX with unique keys, in the order on screen.")),
+        (t("Confere o PDF", "Checks the PDF"),
+         t("O arquivo só é salvo se for mesmo um PDF completo.", "The file is only saved when it is a complete PDF.")))
+    return f"""{opening(t, "SearchArticle", t('Uma busca, oito bases de artigos científicos. Filtre por ano e autor, baixe os PDFs abertos e exporte a lista.',
+  'One search, eight sources of scientific articles. Filter by year and author, download open PDFs and export the list.'), "SearchArticle")}
+<section aria-labelledby="screen"><h2 id="screen">{t('Na tela', 'On screen')}</h2>
+<figure class="shot"><img src="{root}assets/searcharticle.webp" width="1098" height="658" alt="{t('Janela do SearchArticle com campos de palavra-chave, ano e autor, oito bases marcadas e a tabela de artigos encontrados.', 'SearchArticle window with keyword, year and author fields, eight sources ticked and the table of articles found.')}">
+<figcaption>{t('Busca real de 28/12/2026: “electroporation”, autor Kotnik, de 2010 a 2020. Vieram 35 artigos.', 'A real search on 28 December 2026: “electroporation”, author Kotnik, 2010 to 2020. It found 35 articles. The program is also in English.')}</figcaption></figure></section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
+<section aria-labelledby="sources"><h2 id="sources">{t('Onde ele busca', 'Where it looks')}</h2>{rows(sources)}</section>
+{install(t, t('Precisa do Python 3.10 ou mais novo e do Git.', 'It needs Python 3.10 or newer, and Git.'),
+  "SearchArticle", "python searchArticle.py",
+  t('Licença MIT. O programa não envia o seu e-mail a nenhuma base, a não ser que você o informe.',
+    'MIT licence. The program sends your e-mail to no source unless you provide it.'))}"""
+
+
+def ringdown(label):
+    """Oscilação amortecida com as cristas e a envoltória no lugar calculado."""
+    decay, period, start = 260, 118, 90
+    omega = 2 * math.pi / period
+    wave = lambda x: 0 if x < start else math.exp(-(x - start) / decay) * math.sin(omega * (x - start))
+    y = lambda value: 190 - 175 * value
+    line = " ".join(f"{x},{y(wave(x)):.1f}" for x in range(0, 1001, 2))
+    # Crista: derivada nula. As seguintes vêm uma por período.
+    first = start + math.atan(omega * decay) / omega
+    crests = [first + n * period for n in range(6)]
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y(wave(x)):.1f}" r="9" style="fill:var({"--thread" if n > 2 else "--paper"});stroke:var(--ink);stroke-width:3"/>'
+                   for n, x in enumerate(crests))
+    fit = lambda x: wave(crests[3]) * math.exp(-(x - crests[3]) / decay)
+    envelope = " ".join(f"{x:.1f},{y(fit(x)):.1f}" for x in (crests[3] + (crests[5] - crests[3]) * k / 40 for k in range(41)))
+    return f"""<svg viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="{label}">
+<path d="M0,190H1000" style="stroke:var(--rule);stroke-width:2"/>
+<path d="M{line}" style="fill:none;stroke:var(--link);stroke-width:4;stroke-linejoin:round"/>
+<path d="M{envelope}" style="fill:none;stroke:var(--thread);stroke-width:7"/>{dots}</svg>"""
+
+
+def isfanalyzer(t, root):
+    does = (
+        (t("Sinais", "Signals"),
+         t("Mostra as curvas e mede cada uma, com a linha de base corrigida.",
+           "Shows the curves and measures each one, with the baseline corrected.")),
+        (t("Envelope", "Envelope"),
+         t("Acha as cristas da oscilação e ajusta o decaimento. Você acrescenta ou retira uma crista com um clique.",
+           "Finds the crests of the ringing and fits the decay. You add or remove a crest with a click.")),
+        (t("Comparação", "Comparison"),
+         t("Põe duas curvas na mesma escala e mede a semelhança, o decaimento e o deslocamento da ressonância.",
+           "Puts two curves on the same scale and measures similarity, decay and resonance shift.")),
+        (t("Potência", "Power"),
+         t("Junta a tensão e a corrente do mesmo pulso e calcula potência e energia, com e sem o desvio de zero.",
+           "Pairs the voltage and current of the same pulse and computes power and energy, with and without the offset.")),
+        (t("Exportação", "Export"),
+         t("Medidas e formas de onda em CSV. As opções que mudam o resultado vão anotadas no arquivo.",
+           "Measurements and waveforms in CSV. The options that change the result are recorded in the file.")))
+    limits = (
+        (t("Canais", "Channels"),
+         t("CH1 é lido como tensão e CH2 como corrente. A análise de potência depende dessa ordem.",
+           "CH1 is read as voltage and CH2 as current. The power analysis depends on this order.")),
+        (t("Ruído", "Noise"),
+         t("Com ruído, as últimas cristas podem medir o próprio ruído e alongar o decaimento. Há uma opção para ignorá-las.",
+           "With noise, the last crests may measure the noise itself and lengthen the decay. There is an option to ignore them.")),
+        (t("Arquivos", "Files"),
+         t("Um .ISF com cabeçalho incompleto ou formato binário não previsto pode não abrir.",
+           "An .ISF file with an incomplete header or an unexpected binary format may not open.")),
+        (t("Idioma", "Language"), t("As telas são só em português.", "The screens are in Portuguese only.")))
+    label = t("Oscilação que diminui com o tempo, com seis cristas marcadas; uma curva passa pelas três últimas.",
+              "Ringing that fades with time, with six crests marked; a curve passes through the last three.")
+    return f"""{opening(t, "ISF Analyzer", t('Abre os arquivos .ISF dos osciloscópios Tektronix e mede pulsos, oscilação e ressonância.',
+  'Opens the .ISF files of Tektronix oscilloscopes and measures pulses, ringing and resonance.'), "ISFAnalyzer")}
+<section aria-labelledby="idea"><h2 id="idea">{t('Do sinal ao decaimento', 'From signal to decay')}</h2>
+<figure class="shot">{ringdown(label)}
+<figcaption>{t('Desenho calculado para esta página, não uma medição. O programa marca as cristas, usa as três últimas, se você não escolher outras, e passa por elas a curva do decaimento.',
+  'Drawing computed for this page, not a measurement. The program marks the crests, uses the last three unless you choose others, and runs the decay curve through them.')}</figcaption></figure></section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>
+<p class="intro">{t('Carregue um ou vários arquivos, ou um .ZIP com as pastas do ensaio.', 'Load one or more files, or a .ZIP with the folders of the experiment.')}</p>
+{rows(does)}</section>
+<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{rows(limits)}</section>
+{install(t, t('Precisa do Python 3 e do Git. Abre no navegador e roda no seu computador.', 'It needs Python 3 and Git. It opens in the browser and runs on your computer.'),
+  "ISFAnalyzer", "streamlit run app.py",
+  t('No Windows, depois do <code>git clone</code>, o arquivo <code>run_windows.bat</code> instala o resto e abre o programa. Licença MIT.',
+    'On Windows, after <code>git clone</code>, the file <code>run_windows.bat</code> installs the rest and opens the program. MIT licence.'))}"""
+
+
+def organizeinvoices(t, root):
+    does = (
+        (t("Lê a nota", "Reads the invoice"),
+         t("Tira do PDF a data de emissão, o número, o emitente e o CNPJ, e confere os dígitos do CNPJ.",
+           "Takes the issue date, number, issuer and CNPJ (company tax number) from the PDF, and checks the CNPJ digits.")),
+        (t("Lê também a imagem", "Reads scans too"),
+         t("Nota digitalizada passa pelo leitor de texto do Windows 10 ou 11, no próprio computador, sem internet.",
+           "A scanned invoice goes through the text reader of Windows 10 or 11, on the computer itself, with no internet.")),
+        (t("Preserva os arquivos", "Keeps your files"),
+         t("Os originais são copiados, nunca apagados. Nota repetida não é copiada de novo e nada é sobrescrito.",
+           "Originals are copied, never deleted. A repeated invoice is not copied again and nothing is overwritten.")),
+        (t("Gera a planilha", "Writes the spreadsheet"),
+         t("Um relatório em Excel a cada execução, com os anteriores guardados.",
+           "One Excel report per run, with the earlier ones kept.")))
+    status = (
+        ("OK", t("A data de emissão foi encontrada. Em nota digitalizada, a chave de acesso também confirmou a leitura. O número ou o emitente ainda podem faltar.",
+                 "The issue date was found. For a scan, the access key also confirmed the reading. The number or the issuer may still be missing.")),
+        ("REVISAR", t("Falta a data, ela é um palpite, ou nada confirma a leitura da imagem. Confira a nota.",
+                      "“Review”: the date is missing or a guess, or nothing confirms the reading of the scan. Check the invoice.")),
+        ("ERRO", t("Não deu para ler. O arquivo fica onde estava e o motivo vai para o relatório.",
+                   "“Error”: it could not be read. The file stays where it was and the reason goes to the report.")))
+    tree = t("""Notas/
+├── Entrada/        você põe os PDFs aqui
+├── Organizadas/
+│   ├── 2026/2026-03/
+│   │   └── 2026-03-15_NF_1234_EMPRESA_EXEMPLO_001.pdf
+│   └── SEM_DATA/   sem data encontrada
+└── Relatorios/     planilha e registro de erros""", """Notas/
+├── Entrada/        you put the PDFs here
+├── Organizadas/
+│   ├── 2026/2026-03/
+│   │   └── 2026-03-15_NF_1234_EMPRESA_EXEMPLO_001.pdf
+│   └── SEM_DATA/   no date found
+└── Relatorios/     spreadsheet and error log""")
+    return f"""{opening(t, "Organize<wbr>Invoices", t('Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.',
+  'Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet.'), "OrganizeInvoices")}
+<section aria-labelledby="folders"><h2 id="folders">{t('Como as pastas ficam', 'How the folders look')}</h2>
+<pre tabindex="0"><code>{tree}</code></pre>
+<p class="intro">{t('O nome do arquivo traz a data, o número e o emitente. A empresa e o número acima são inventados.',
+  'The file name carries the date, the number and the issuer. The company and number above are made up.')}</p></section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
+<section aria-labelledby="status"><h2 id="status">{t('O que conferir', 'What to check')}</h2>
+<p class="intro">{t('Os modelos de nota variam muito, e a leitura pode errar. Por isso cada nota sai com uma situação.',
+  'Invoice layouts vary a lot, and the reading can be wrong. That is why each invoice gets a status.')}</p>
+{rows(status)}</section>
+{install(t, t('Precisa do Python 3 e do Git. Roda no terminal, com mensagens em português.', 'It needs Python 3 and Git. It runs in the terminal, with messages in Portuguese.'),
+  "OrganizeInvoices", "python OrganizeInvoices.py",
+  t('A primeira execução cria as pastas. Ponha os PDFs em <code>Notas/Entrada</code> e rode de novo. Para ler notas digitalizadas é preciso ter o idioma Português (Brasil) no Windows. Licença MIT.',
+    'The first run creates the folders. Put the PDFs in <code>Notas/Entrada</code> and run it again. Reading scans requires the Portuguese (Brazil) language in Windows. MIT licence.'))}"""
+
+
+def two_screens(t):
+    """A prévia já tem o próximo versículo; o telão ainda mostra o atual."""
+    def screen(x, name, verse, style):
+        text = lambda cx, cy, words, extra="": f'<text x="{cx}" y="{cy}" text-anchor="middle" style="fill:var(--ink);font-size:25px;{extra}">{words}</text>'
+        return (f'{text(x + 140, 34, name, "font-weight:700;font-size:29px")}'
+                f'<rect x="{x}" y="54" width="280" height="172" style="fill:var(--paper-2);{style}"/>'
+                f'<path d="M{x + 170},54v172" style="stroke:var(--ink-2);stroke-width:2;stroke-dasharray:7 6"/>'
+                f'{text(x + 85, 132, t("versículo", "verse"))}{text(x + 85, 168, verse, "font-weight:700;font-size:33px")}{text(x + 225, 149, t("vídeo", "video"))}')
+    label = t("Duas telas divididas em duas partes. A prévia tem o versículo 17 e o telão ainda mostra o 16. Uma seta, Enviar, vai da prévia ao telão.",
+              "Two screens split into two parts. The preview has verse 17 and the output still shows verse 16. An arrow, Send, goes from the preview to the output.")
+    return f"""<svg viewBox="0 0 720 232" width="960" height="309" role="img" aria-label="{label}">
+{screen(4, t('Prévia', 'Preview'), 17, 'stroke:var(--ink-2);stroke-width:3')}
+{screen(436, t('Telão', 'Output'), 16, 'stroke:var(--thread);stroke-width:6')}
+<text x="360" y="124" text-anchor="middle" style="fill:var(--ink);font-size:25px">{t('Enviar', 'Send')}</text>
+<path d="M302,146H412M396,132l18,14l-18,14" style="fill:none;stroke:var(--ink);stroke-width:4"/></svg>"""
+
+
+def screenchurch(t, root):
+    does = (
+        (t("Letras", "Lyrics"),
+         t("Guarda as músicas e projeta slide por slide. Linha em branco começa um slide novo.",
+           "Keeps the songs and projects them slide by slide. A blank line starts a new slide.")),
+        (t("Bíblia", "Bible"),
+         t("Busca e projeta um versículo ou um intervalo, como João 3:16-18.",
+           "Finds and projects one verse or a range, such as John 3:16-18.")),
+        (t("Imagens e vídeos", "Pictures and videos"),
+         t("Cada parte do telão recebe o seu conteúdo. Só se ouve o vídeo que está no telão.",
+           "Each part of the output gets its own content. Only the video on the output is heard.")),
+        (t("Partes do telão", "Parts of the output"),
+         t("Divida a tela e teste na parede. O tamanho se ajusta à resolução do projetor.",
+           "Split the screen and test it on the wall. The size adapts to the resolution of the projector.")),
+        (t("Culto salvo", "Saved service"),
+         t("Monte a sequência antes e abra na hora.", "Prepare the sequence beforehand and open it when needed.")))
+    limits = (
+        (t("VLC", "VLC"), t("Os vídeos usam o VLC de 64 bits, que é instalado à parte.", "Videos use the 64-bit VLC, which is installed separately.")),
+        (t("Traduções", "Translations"),
+         t("Vem só com a Tradução Brasileira (TB). Outras você acrescenta em JSON, se tiver autorização para usá-las.",
+           "Only the Brazilian Portuguese translation TB is included. You add others as JSON, if you are allowed to use them.")),
+        (t("Letras da internet", "Lyrics from the internet"),
+         t("A busca de letras precisa de internet e nem sempre consegue carregar o resultado.",
+           "The lyrics search needs internet and cannot always load the result.")),
+        (t("Idioma", "Language"), t("As telas são só em português.", "The screens are in Portuguese only.")))
+    return f"""{opening(t, "ScreenChurch", t('Projeção para igrejas: letras, Bíblia, imagens e vídeos. O público só vê o que você envia ao telão.',
+  'Projection for churches: lyrics, Bible, pictures and videos. The audience only sees what you send to the output.'), "ScreenChurchProject")}
+<section aria-labelledby="idea"><h2 id="idea">{t('Primeiro a prévia', 'Preview first')}</h2>
+<figure class="shot">{two_screens(t)}
+<figcaption>{t('Esquema, não uma tela do programa. Prepare o próximo conteúdo na prévia; o telão só muda quando você envia.',
+  'Diagram, not a screen of the program. Prepare the next content in the preview; the output only changes when you send it.')}</figcaption></figure></section>
+<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{rows(does)}</section>
+<section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{rows(limits)}</section>
+{install(t, t('Para Windows. Precisa do Python 3.11, 3.12 ou 3.13 de 64 bits, do VLC de 64 bits e do Git.', 'For Windows. It needs 64-bit Python 3.11, 3.12 or 3.13, 64-bit VLC, and Git.'),
+  "ScreenChurchProject", "python screenChurch.py",
+  t('O instalador que está no repositório é da versão 1.0.0, anterior à descrita aqui. Licença MIT.',
+    'The installer in the repository is version 1.0.0, older than the one described here. MIT licence.'))}"""
+
+
+PAGES = (
+    Page("index", lambda t: t("Jânio Anselmo: projetos", "Jânio Anselmo: projects"),
+         lambda t: t("Programas de código aberto para simular, medir e organizar.", "Open-source programs to simulate, measure and organise."), home),
+    Page("searcharticle", lambda t: t("SearchArticle: busca de artigos científicos", "SearchArticle: search for scientific articles"),
+         lambda t: t("Busca artigos científicos em oito bases de uma vez, com CSV, BibTeX e PDFs abertos.",
+                     "Searches eight sources of scientific articles at once, with CSV, BibTeX and open PDFs."), searcharticle, "searcharticle.webp"),
+    Page("isfanalyzer", lambda t: t("ISF Analyzer: formas de onda Tektronix", "ISF Analyzer: Tektronix waveforms"),
+         lambda t: t("Abre arquivos .ISF de osciloscópios Tektronix e mede pulsos, oscilação e ressonância.",
+                     "Opens .ISF files of Tektronix oscilloscopes and measures pulses, ringing and resonance."), isfanalyzer),
+    Page("screenchurch", lambda t: t("ScreenChurch: projeção para igrejas", "ScreenChurch: projection for churches"),
+         lambda t: t("Projeta letras, Bíblia, imagens e vídeos, com prévia antes de ir ao telão.",
+                     "Projects lyrics, Bible, pictures and videos, with a preview before the output."), screenchurch),
+    Page("organizeinvoices", lambda t: t("OrganizeInvoices: notas fiscais em ordem", "OrganizeInvoices: invoices in order"),
+         lambda t: t("Lê notas fiscais em PDF, arquiva por ano e mês e gera uma planilha.",
+                     "Reads Brazilian invoices in PDF, files them by year and month and writes a spreadsheet."), organizeinvoices),
+)
