@@ -105,47 +105,94 @@ def footer(t, root):
 {t('Fonte', 'Typeface')}: Red Hat, <a href="{root}assets/OFL.txt">SIL Open Font License</a>.</p></div>"""
 
 
-def pulse():
+def scope(t):
     """Pulso retangular cuja subida e descida oscilam e se amortecem: a curva é calculada, não desenhada."""
     def ring(x):
-        return 0 if x < 0 else 1 - math.exp(-x / 38) * math.cos(2 * math.pi * x / 27)
-    points = " ".join(f"{x},{200 - 105 * (ring(x - 330) - ring(x - 640)):.1f}" for x in range(0, 1201, 2))
-    return f'<svg class="pulse" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path d="M{points}"/></svg>'
+        return 0 if x < 0 else 1 - math.exp(-x / 20) * math.cos(2 * math.pi * x / 14)
+    points = " ".join(f"{x},{170 - 95 * (ring(x - 110) - ring(x - 300)):.1f}" for x in range(0, 481))
+    grid = "".join(f"M{x},0V240" for x in range(60, 480, 60)) + "".join(f"M0,{y}H480" for y in range(40, 240, 40))
+    return f"""<figure class="scope"><svg viewBox="0 0 480 240" aria-hidden="true"><path class="grid-line" d="{grid}"/><path class="trace" d="M{points}"/></svg>
+<figcaption>{t('Pulso com oscilação amortecida, calculado para esta página: o tipo de sinal que o ISF Analyzer mede.',
+  'Pulse with damped ringing, computed for this page: the kind of signal that ISF Analyzer measures.')}</figcaption></figure>"""
+
+
+def art(name):
+    """Um desenho pequeno do que cada programa faz."""
+    ring = lambda x: 0 if x < 0 else 1 - math.exp(-x / 14) * math.cos(2 * math.pi * x / 11)
+    if name == "Omphys":            # malha de elementos finitos com um furo
+        rim = [(160 + 24 * math.cos(a * math.pi / 6), 59 + 24 * math.sin(a * math.pi / 6)) for a in range(12)]
+        out = [(230, 59), (230, 92), (195, 104), (160, 104), (125, 104), (90, 92), (90, 59), (90, 26), (125, 14), (160, 14), (195, 14), (230, 26)]
+        path = "".join(f"M{a:.0f},{b:.0f}L{c},{d}L{rim[(k + 1) % 12][0]:.0f},{rim[(k + 1) % 12][1]:.0f}" for k, ((a, b), (c, d)) in enumerate(zip(rim, out)))
+        shape = "M" + "L".join(f"{a},{b}" for a, b in out) + "Z"
+        body = f'<path class="g" d="{shape}"/><path class="s" d="{path}"/><path class="l" d="{shape}"/><circle class="w" cx="160" cy="59" r="24"/>'
+    elif name == "SearchArticle":   # lista de artigos e lupa
+        body = "".join(f'<rect class="w" x="92" y="{y}" width="112" height="22" rx="4"/><path class="s" d="M100,{y + 8}h{w}M100,{y + 14}h40"/>' for y, w in ((18, 78), (48, 62), (78, 84)))
+        body += '<circle class="w" cx="212" cy="66" r="19"/><path class="l" d="M226,80l16,16"/><path class="s" d="M203,66h18M212,57v18"/>'
+    elif name == "ISF Analyzer":    # forma de onda com medida
+        points = " ".join(f"{x},{76 - 34 * (ring(x - 110) - ring(x - 200)):.1f}" for x in range(60, 262))
+        body = f'<path class="s" d="M60,14v96M60,110h202M110,10v100M200,10v100"/><path class="l" d="M{points}"/><path class="l" d="M114,12h82M119,8l-5,4l5,4M191,8l5,4l-5,4" style="stroke-width:1.4"/>'
+    elif name == "ScreenChurch":    # telão com letra sobre o vídeo
+        body = '<rect class="w" x="92" y="16" width="136" height="76" rx="5"/><path class="g" d="M94,90l34,-34l24,20l30,-32l44,46z"/><path class="l" d="M122,42h76M134,54h52"/><path class="s" d="M160,92v12M138,104h44"/>'
+    elif name == "OrganizeInvoices":  # notas soltas viram planilha
+        body = "".join(f'<rect class="w" x="{x}" y="{y}" width="40" height="52" rx="3"/><path class="s" d="M{x + 7},{y + 12}h26M{x + 7},{y + 20}h20M{x + 7},{y + 28}h26"/>' for x, y in ((72, 38), (82, 30), (92, 22)))
+        body += '<path class="l" d="M148,58h22M163,51l8,7l-8,7"/><rect class="w" x="186" y="26" width="66" height="64" rx="3"/><path class="s" d="M186,42h66M186,58h66M186,74h66M208,26v64M230,26v64"/><rect class="g" x="186" y="26" width="66" height="16"/>'
+    elif name == "ImpedanceAnalyze4294A":  # arco de Nyquist
+        arc = " ".join(f"{160 - 62 * math.cos(a * math.pi / 20):.1f},{94 - 62 * math.sin(a * math.pi / 20):.1f}" for a in range(21))
+        body = f'<path class="s" d="M76,14v80h172"/><path class="l" d="M{arc}"/>' + "".join(f'<circle class="f" r="3" cx="{160 - 62 * math.cos(a * math.pi / 20):.1f}" cy="{94 - 62 * math.sin(a * math.pi / 20):.1f}"/>' for a in range(2, 20, 3))
+    else:                           # células localizadas na imagem
+        body = "".join(f'<ellipse class="{c}" cx="{x}" cy="{y}" rx="13" ry="10"/><rect class="s" x="{x - 18}" y="{y - 15}" width="36" height="30"/>' for x, y, c in ((104, 38, "w"), (150, 78, "f"), (190, 34, "w"), (224, 82, "w")))
+    return f'<div class="art"><svg viewBox="0 0 320 118" aria-hidden="true">{body}</svg></div>'
+
+
+def flow(t):
+    """Leveduras passam entre dois eletrodos e recebem os pulsos."""
+    cells = "".join(f'<ellipse class="{c}" cx="{x}" cy="{y}" rx="11" ry="8"/>' for x, y, c in
+                    ((42, 104, "w"), (74, 126, "w"), (108, 100, "w"), (182, 122, "g"), (222, 102, "g"), (262, 126, "g"), (338, 104, "f"), (378, 124, "f"), (424, 106, "f")))
+    label = t("Esquema: o líquido com leveduras passa entre dois eletrodos, que aplicam os pulsos, e sai tratado.",
+              "Diagram: the liquid with yeast flows between two electrodes, which apply the pulses, and leaves treated.")
+    return f"""<figure class="scope art"><svg viewBox="0 0 480 220" role="img" aria-label="{label}">
+<path class="g" d="M10,80H470V146H10Z"/><path class="l" d="M10,80H470M10,146H470"/>
+<rect class="f" x="156" y="66" width="140" height="14" rx="3"/><rect class="f" x="156" y="146" width="140" height="14" rx="3"/>
+<path class="s" d="M176,84v58M200,84v58M226,84v58M250,84v58M276,84v58"/>{cells}
+<path class="l" d="M226,66V46M186,40h12v-22h14v22h16v-22h14v22h16v-22h14v22h12"/>
+<text x="296" y="34">{t('pulsos', 'pulses')}</text><text x="306" y="176">{t('eletrodos', 'electrodes')}</text>
+<text x="14" y="176">{t('entrada', 'inlet')}</text><text x="466" y="176" text-anchor="end">{t('saída', 'outlet')}</text>
+<path class="l" d="M200,200h80M272,194l8,6l-8,6"/></svg><figcaption>{t('Esquema, fora de escala.', 'Diagram, not to scale.')}</figcaption></figure>"""
 
 
 def home(t, root):
-    def projects(items):
-        return '<div class="rows">' + "".join(
-            f'<article><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></article>'
+    def cards(items):
+        return '<div class="cards">' + "".join(
+            f'<article class="card">{art(name)}<div class="in"><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></div></article>'
             for name, url, pt, en, tag in items) + "</div>"
 
-    def section(name, title, body):
-        return f'<section aria-labelledby="{name}"><h2 id="{name}">{title}</h2>{body}</section>'
+    def section(name, body, soft=""):
+        return f'<section{soft and " class=soft"} aria-labelledby="{name}"><h2 id="{name}">{title[name]}</h2>{body}</section>'
 
-    def years(items):
-        return '<dl class="years">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
+    def years(items, kind="years"):
+        return f'<dl class="{kind}">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
 
     parts = (("projects", t("Projetos", "Projects")), ("research", t("Pesquisa", "Research")), ("papers", t("Publicações", "Publications")),
              ("patents", t("Pedidos de patente", "Patent applications")), ("path", t("Trajetória", "Background")),
              ("teaching", t("Ensino e avaliação", "Teaching and review")), ("cv", t("Currículo", "Résumé")))
     title = dict(parts)
-    return f"""<section class="head"><h1>Jânio Anselmo</h1>
+    study = "".join(f"<div><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></div>" for a, b, pt, en in RESEARCH)
+    patents = "".join(f'<article class="panel"><p class="year">{year}</p><p>{t(pt, en)}</p></article>' for year, pt, en in PATENTS)
+    teaching = "".join(f'<article class="panel"><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></article>' for a, b, pt, en in TEACHING)
+    return f"""<section class="head"><div><h1>Jânio Anselmo</h1>
 <p class="lead">{t('Engenheiro eletricista, mestre e doutorando na UFSC. Projeto equipamentos eletrônicos, pesquiso campos elétricos pulsados e faço programas de código aberto.',
   'Electrical engineer, MSc and PhD student at UFSC, Brazil. I design electronic equipment, study pulsed electric fields and write open-source programs.')}</p>
-<ul class="links">{links()}</ul>
-{pulse()}
-<p class="note">{t('A linha é um pulso com oscilação amortecida, calculado para esta página. É o tipo de sinal que o ISF Analyzer mede.',
-  'The line is a pulse with damped ringing, computed for this page. It is the kind of signal that ISF Analyzer measures.')}</p></section>
+<ul class="links">{links()}</ul></div>
+{scope(t)}</section>
 <nav class="jump" aria-label="{t('Nesta página', 'On this page')}">{"".join(f'<a href="#{name}">{label}</a>' for name, label in parts)}</nav>
-{section("projects", title["projects"], projects(PROJECTS) + f'<h3 class="sub">{t("Continuados de outros autores", "Continued from other authors")}</h3>' + projects(SHARED))}
-{section("research", title["research"], rows((t(a, b), t(pt, en)) for a, b, pt, en in RESEARCH))}
-{section("papers", title["papers"], years(PAPERS))}
-{section("patents", title["patents"], years((year, t(pt, en)) for year, pt, en in PATENTS))}
-{section("path", title["path"], years((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH))}
-{section("teaching", title["teaching"], rows((t(a, b), t(pt, en)) for a, b, pt, en in TEACHING))}
-<section aria-labelledby="cv"><h2 id="cv">{title["cv"]}</h2>
-<p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
-<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p></section>"""
+{section("projects", cards(PROJECTS + SHARED))}
+{section("research", f'<div class="split"><div>{study}</div>{flow(t)}</div>', "soft")}
+{section("papers", years(PAPERS))}
+{section("patents", f'<div class="cards">{patents}</div>', "soft")}
+{section("path", years(((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH), "line"))}
+{section("teaching", f'<div class="cards">{teaching}</div>', "soft")}
+{section("cv", f"""<p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
+<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""")}"""
 
 
 def rows(pairs):
