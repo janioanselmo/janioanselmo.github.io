@@ -67,20 +67,28 @@ RESEARCH = (
      "Desde 2023, na UFSC. Campos elétricos pulsados em fluxo contínuo para inativar leveduras: modelo por dose elétrica efetiva, conferido com medidas feitas na nossa bancada. Orientação de Daniela Ota Hisayasu Suzuki e coorientação de Guilherme Brasil Pintarelli.",
      "Since 2023, at UFSC. Pulsed electric fields in continuous flow to inactivate yeast: a model based on effective electric dose, checked against measurements from our own bench. Supervised by Daniela Ota Hisayasu Suzuki, with Guilherme Brasil Pintarelli as co-supervisor."),
     ("Mestrado", "Master's",
-     "2012 a 2014, na UFSC. Eletroporação de célula única com eletrodo capilar: estudos numéricos dos efeitos elétricos e mecânicos na membrana.",
-     "2012 to 2014, at UFSC. Electroporation of a single cell with a capillary electrode: numerical studies of the electrical and mechanical effects on the membrane."),
+     "2012 a 2014, na UFSC. Eletroporação de célula única com eletrodo capilar: estudos numéricos dos efeitos elétricos e mecânicos na membrana. <a href='https://repositorio.ufsc.br/handle/123456789/194053'>Ler a dissertação</a>.",
+     "2012 to 2014, at UFSC. Electroporation of a single cell with a capillary electrode: numerical studies of the electrical and mechanical effects on the membrane. <a href='https://repositorio.ufsc.br/handle/123456789/194053'>Read the dissertation</a> (in Portuguese)."),
 )
 PAPERS = (
-    ("2014", '<a href="https://doi.org/10.1111/aor.12333">Numerical Model of Dog Mast Cell Tumor Treated by Electrochemotherapy</a>. Suzuki, Anselmo, de Oliveira, Freytag, Rangel, Marques, Ramos. <em>Artificial Organs</em>.'),
-    ("2014", 'A Blower-Like Approach to Predict the Effectiveness of Vaccines in a TB Dynamic. Fronza, Anselmo, Marques, Pintarelli, Castro. <em>International Journal of Engineering Research and Applications</em>, v. 4, n. 6, p. 233–238.'),
+    ("2027", '<a href="https://doi.org/10.1016/j.bioelechem.2026.109415">Electroporation memory and cumulative transport in yeast cells: Refining the asymptotic model for multi-pulse protocols</a>. Rodrigues, Guedert, Anselmo, Willrich, Pintarelli, Suzuki. <em>Bioelectrochemistry</em>, v. 173, art. 109415.'),
+    ("2026", '<a href="https://doi.org/10.1021/acsomega.6c08327">Differential Glycation-Associated Fluorescence of Human and Bovine Serum Albumin by Glucose and Fructose: Comparative Evaluation and Modulation by Betulinic Acid</a>. Zaniboni, Zeferino, Anselmo, Suzuki, Pedrosa, Silva. <em>ACS Omega</em>, v. 11, n. 49, p. 77144–77158.'),
+    ("2026", '<a href="https://doi.org/10.3390/engproc2026163017">Electrical Impedance Spectroscopy Study of Bubble-Associated Interfacial Changes in Physiological Saline Solution Under DC Excitation</a>. Anselmo, Ferreira, González Cuevas, dos Santos, Nicoluzzi, Pintarelli, Suzuki. <em>Engineering Proceedings</em> (ECSA-13), v. 163, art. 17.'),
+    ("2026", '<a href="https://doi.org/10.5281/zenodo.25166744">Omphys: open, modular and verified multiphysics simulation from a declarative model file</a>. Anselmo J., Antônio Júnior, Anselmo T., Pintarelli, Suzuki. <em>Zenodo</em>, preprint.'),
+    ("2025", '<a href="https://doi.org/10.1109/LANANO68466.2025.11512299">Sensing Nanopores on Yeast Cells via Pulsed Electric Fields</a>. Silva, Anselmo, Dal Pont, Willrich, Medeiros, Pintarelli, Suzuki. <em>IEEE LANANO 2025</em>, Cuzco, p. 89–94.'),
+    ("2025", '<a href="https://doi.org/10.1109/LANANO68466.2025.11512620">Numerical Modeling of PEF Effect on the Action Potential produced by Nanoscale Protein Channels in the Plasma Membrane of Excitable Spherical Cells during Electropermeabilization</a>. Cuevas, Pinto, Bongiolo, Dal Pont, Anselmo, Andrade, Suzuki. <em>IEEE LANANO 2025</em>, Cuzco, p. 147–151.'),
+    ("2016", '<a href="https://journals.riverpublishers.com/index.php/ACES/article/view/10085">Membrane Conductance Analysis on Single-cell Electroporation with Electrolyte-filled Capillary</a>. Anselmo, Ramos, Marques, Silva, Suzuki. <em>Applied Computational Electromagnetics Society Journal</em>, v. 31, n. 6, p. 684–691.'),
+    ("2015", '<a href="https://doi.org/10.1111/aor.12333">Numerical Model of Dog Mast Cell Tumor Treated by Electrochemotherapy</a>. Suzuki, Anselmo, de Oliveira, Freytag, Rangel, Marques, Ramos. <em>Artificial Organs</em>, v. 39, n. 2, p. 192–197.'),
+    ("2014", '<a href="https://www.alice.cnptia.embrapa.br/handle/doc/999572">Computational approach of the homeostatic turnover of memory B cells</a>. Castro, Fronza, Anselmo. <em>International Journal of Engineering Research and Applications</em>, v. 4, n. 9, p. 117–130.'),
+    ("2014", '<a href="https://www.alice.cnptia.embrapa.br/handle/doc/990390">A Blower-Like Approach to Predict the Effectiveness of Vaccines in a TB Dynamic</a>. Fronza, Anselmo, Marques, Pintarelli, Castro. <em>International Journal of Engineering Research and Applications</em>, v. 4, n. 6, p. 233–238.'),
     ("2014", 'In silico system for early diagnosis of diabetes mellitus complications by using dynamic pupillometry and heart rate variability. Fronza, Anselmo, Marques. <em>BIOMAT 2014</em>, Poznan.'),
-    ("2014", 'Estudos Numéricos dos Influentes Parâmetros da Eletroporação Através de Microcapilares Estirados. Anselmo, Suzuki, Marques. <em>XXIV Congresso Brasileiro de Engenharia Biomédica</em>, Uberlândia.'),
+    ("2014", '<a href="http://www.canal6.com.br/cbeb/2014/artigos/cbeb2014_submission_397.pdf">Estudos Numéricos dos Influentes Parâmetros da Eletroporação Através de Microcapilares Estirados</a>. Anselmo, Suzuki, Marques. <em>XXIV Congresso Brasileiro de Engenharia Biomédica</em>, Uberlândia, p. 1341–1344.'),
 )
 PATENTS = (
-    ("2026", "Sistema eletrônico de eletroporação baseado em excitação ressonante, com Guilherme Brasil Pintarelli. Depositado pela UFSC.",
-     "Electronic electroporation system based on resonant excitation, with Guilherme Brasil Pintarelli. Filed by UFSC."),
-    ("2025", "Medição de volume por ultrassom, em tempo real, em caminhões de resíduos líquidos. BR 10 2025 001160 3, no INPI.",
-     "Real-time volume measurement by ultrasound in liquid waste trucks. BR 10 2025 001160 3, at the Brazilian patent office."),
+    ("2026", "Sistema eletrônico de eletroporação baseado em excitação ressonante, com Pintarelli, Antônio Júnior e Suzuki. BR 10 2026 023491-5, depositado pela UFSC.",
+     "Electronic electroporation system based on resonant excitation, with Pintarelli, Antônio Júnior and Suzuki. BR 10 2026 023491-5, filed by UFSC."),
+    ("2025", "Medição de volume por ultrassom, em tempo real, em caminhões de resíduos líquidos, com Antônio Júnior. BR 10 2025 001160 3, no INPI.",
+     "Real-time volume measurement by ultrasound in liquid waste trucks, with Antônio Júnior. BR 10 2025 001160 3, at the Brazilian patent office."),
 )
 PATH = (
     ("2009", "Fundador e diretor de P&amp;D da <a href='https://ensatecnologia.github.io/'>ENSA Tecnologia</a>, em Palhoça. Projeto eletrônico dos equipamentos, da placa ao programa.",
@@ -93,8 +101,8 @@ PATH = (
 TEACHING = (
     ("Aulas", "Classes", "Estágio de docência em Laboratório de Transdutores, na UFSC, em 2012 e 2025. Minicurso de processamento de sinais biomédicos em 2013.",
      "Teaching assistant in the Transducers Laboratory at UFSC, in 2012 and 2025. Short course on biomedical signal processing in 2013."),
-    ("Bancas", "Examining boards", "Seis bancas de TCC entre 2014 e 2026, na UFSC e no IFSC.", "Six undergraduate thesis boards from 2014 to 2026, at UFSC and IFSC."),
-    ("Revisão de artigos", "Peer review", "American Medical Informatics Association (AMIA), 2013 e 2014.", "American Medical Informatics Association (AMIA), 2013 and 2014."),
+    ("Bancas", "Examining boards", "Sete bancas de TCC entre 2014 e 2026, na UFSC e no IFSC.", "Seven undergraduate thesis boards from 2014 to 2026, at UFSC and IFSC."),
+    ("Revisão de artigos", "Peer review", "American Medical Informatics Association (AMIA), 2013 e 2014; CLAWAR 2026; IEEE LASCAS 2026 e 2027.", "American Medical Informatics Association (AMIA), 2013 and 2014; CLAWAR 2026; IEEE LASCAS 2026 and 2027."),
 )
 
 
