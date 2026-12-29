@@ -1,5 +1,6 @@
 """Textos do site pessoal. Um projeto novo: uma linha em PROJECTS e, se quiser, uma página."""
 import math
+import re
 from collections import namedtuple
 
 ADDRESS = "https://janioanselmo.github.io/"
@@ -71,7 +72,7 @@ RESEARCH = (
      "2012 to 2014, at UFSC. Electroporation of a single cell with a capillary electrode: numerical studies of the electrical and mechanical effects on the membrane. <a href='https://repositorio.ufsc.br/handle/123456789/194053'>Read the dissertation</a> (in Portuguese)."),
 )
 PAPERS = (
-    ("2027", 'An Educational Impedance Spectroscopy Platform Using ADALM2000 and Digital Lock-In Detection. Rosa, Franco, Anselmo, Pintarelli. <em>IEEE ICIT 2027</em>, Florianópolis (aceito / accepted).'),
+    ("2027", 'An Educational Impedance Spectroscopy Platform Using ADALM2000 and Digital Lock-In Detection. Rosa, Franco, Anselmo, Pintarelli. <em>IEEE ICIT 2027</em>, Florianópolis ({accepted}).'),
     ("2027", '<a href="https://doi.org/10.1016/j.bioelechem.2026.109415">Electroporation memory and cumulative transport in yeast cells: Refining the asymptotic model for multi-pulse protocols</a>. Rodrigues, Guedert, Anselmo, Willrich, Pintarelli, Suzuki. <em>Bioelectrochemistry</em>, v. 173, art. 109415.'),
     ("2026", '<a href="https://doi.org/10.1021/acsomega.6c08327">Differential Glycation-Associated Fluorescence of Human and Bovine Serum Albumin by Glucose and Fructose: Comparative Evaluation and Modulation by Betulinic Acid</a>. Zaniboni, Zeferino, Anselmo, Suzuki, Pedrosa, Silva. <em>ACS Omega</em>, v. 11, n. 49, p. 77144–77158.'),
     ("2026", '<a href="https://doi.org/10.3390/engproc2026163017">Electrical Impedance Spectroscopy Study of Bubble-Associated Interfacial Changes in Physiological Saline Solution Under DC Excitation</a>. Anselmo, Ferreira, González Cuevas, dos Santos, Nicoluzzi, Pintarelli, Suzuki. <em>Engineering Proceedings</em> (ECSA-13), v. 163, art. 17.'),
@@ -86,6 +87,24 @@ PAPERS = (
     ("2014", 'In silico system for early diagnosis of diabetes mellitus complications by using dynamic pupillometry and heart rate variability. Fronza, Anselmo, Marques. <em>BIOMAT 2014</em>, Poznan.'),
     ("2014", '<a href="http://www.canal6.com.br/cbeb/2014/artigos/cbeb2014_submission_397.pdf">Estudos Numéricos dos Influentes Parâmetros da Eletroporação Através de Microcapilares Estirados</a>. Anselmo, Suzuki, Marques. <em>XXIV Congresso Brasileiro de Engenharia Biomédica</em>, Uberlândia, p. 1341–1344.'),
 )
+# Selecionadas: as de primeiro autor e a mais recente em revista. As outras abrem em "ver todas"
+SELECTED = ("bioelechem.2026.109415", "rs.3.rs-11272859", "engproc2026163017", "ACES/article/view/10085")
+
+
+def kind(t, text):
+    """Tipo da publicação, pelo lugar em que saiu."""
+    if "preprint" in text:
+        return "Preprint"
+    meeting = any(word in text for word in ("IEEE ICIT", "IEEE LANANO", "BIOMAT 2014", "Congresso Brasileiro", "ECSA-13"))
+    return t("Congresso", "Conference") if meeting else t("Revista", "Journal")
+
+
+def paper(t, year, text):
+    """Uma publicação, com o nome do autor do site em destaque."""
+    marked = re.sub(r"Anselmo J\.|Anselmo(?! T\.)", lambda name: f"<b>{name[0]}</b>", text.replace("{accepted}", t("aceito", "accepted")))
+    return f'<div><dt>{year}</dt><dd>{marked} <span class="kind">{kind(t, text)}</span></dd></div>'
+
+
 PATENTS = (
     ("2026", "BioSpec V1, programa de computador, com Rosa, Franco, Suzuki e Pintarelli. Pedido de registro BR512026009613-8, no INPI.",
      "BioSpec V1, computer program, with Rosa, Franco, Suzuki and Pintarelli. Registration request BR512026009613-8, at the Brazilian patent office."),
@@ -116,6 +135,7 @@ def brand(root):
 
 def tabs(t):
     return (("index", "index.html", t("Início", "Home")),
+            ("omphys", "https://janioanselmo.github.io/Omphys/", "Omphys"),
             ("searcharticle", "searcharticle.html", "SearchArticle"),
             ("isfanalyzer", "isfanalyzer.html", "ISF Analyzer"),
             ("screenchurch", "screenchurch.html", "ScreenChurch"),
@@ -210,32 +230,44 @@ def home(t, root):
     def section(name, body, soft=""):
         return f'<section{soft and " class=soft"} aria-labelledby="{name}"><h2 id="{name}">{title[name]}</h2>{body}</section>'
 
-    def years(items, kind="years"):
-        return f'<dl class="{kind}">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
+    def years(items, style="years"):
+        return f'<dl class="{style}">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
 
-    parts = (("projects", t("Em destaque", "Featured")), ("research", t("Pesquisa", "Research")), ("more", t("Outros programas", "Other programs")), ("papers", t("Publicações", "Publications")),
-             ("patents", t("Patentes e registros", "Patents and registrations")), ("path", t("Trajetória", "Background")),
+    parts = (("projects", t("Em destaque", "Featured")), ("research", t("Pesquisa", "Research")), ("papers", t("Publicações", "Publications")),
+             ("patents", t("Patentes e registros", "Patents and registrations")), ("more", t("Outros programas", "Other programs")), ("path", t("Trajetória", "Background")),
              ("teaching", t("Ensino e avaliação", "Teaching and review")), ("cv", t("Currículo", "Résumé")))
     title = dict(parts)
     study = "".join(f"<div><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></div>" for a, b, pt, en in RESEARCH)
     patents = "".join(f'<article class="panel"><p class="year">{year}</p><p>{t(pt, en)}</p></article>' for year, pt, en in PATENTS)
     teaching = "".join(f'<article class="panel"><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></article>' for a, b, pt, en in TEACHING)
     more = [item for item in PROJECTS + SHARED if item[0] not in FEATURED]
-    return f"""<section class="head"><div><img class="portrait" src="{root}assets/janio.webp" width="320" height="320" alt="{t('Retrato de Jânio Anselmo', 'Portrait of Jânio Anselmo')}"><h1>Jânio Anselmo</h1>
-<p class="lead">{t('Engenheiro eletricista, mestre e doutorando na UFSC. Projeto equipamentos eletrônicos, pesquiso campos elétricos pulsados e faço programas de código aberto.',
-  'Electrical engineer, MSc and PhD student at UFSC, Brazil. I design electronic equipment, study pulsed electric fields and write open-source programs.')}</p>
+    chosen = [item for key in SELECTED for item in PAPERS if key in item[1]]
+    others = [item for item in PAPERS if item not in chosen]
+    assert len(chosen) == len(SELECTED), chosen
+    show = lambda items: '<dl class="years">' + "".join(paper(t, *item) for item in items) + "</dl>"
+    papers = (f'<p class="sub">{t("Selecionadas", "Selected")}</p>{show(chosen)}<details><summary>{t(f"Ver as outras {len(others)}", f"See the other {len(others)}")}</summary>{show(others)}</details>')
+    cv = lambda language: f"{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-{language}.pdf"
+    facts = "".join(f"<li><strong>{number}</strong><span>{text}</span></li>" for number, text in (
+        (len(PAPERS), t("publicações", "publications")), (len(PATENTS), t("patentes e registros", "patents and registrations")),
+        (len(PROJECTS + SHARED), t("programas abertos", "open programs")), (2009, t("ano em que fundou a ENSA", "founded ENSA Tecnologia"))))
+    return f"""<section class="head"><div><div class="who"><img class="portrait" src="{root}assets/janio.webp" width="320" height="320" alt="{t('Retrato de Jânio Anselmo', 'Portrait of Jânio Anselmo')}"><div><h1>Jânio Anselmo</h1>
+<p class="role">{t('Engenheiro eletricista, mestre e doutorando na UFSC', 'Electrical engineer, MSc and PhD student at UFSC, Brazil')}</p></div></div>
+<p class="lead">{t('Projeto equipamentos eletrônicos, pesquiso campos elétricos pulsados e faço programas de código aberto.',
+  'I design electronic equipment, study pulsed electric fields and write open-source programs.')}</p>
+<p class="actions"><a class="button" href="{cv(t('PT-BR', 'EN'))}">{t('Currículo (PDF)', 'Résumé (PDF)')}</a><a class="button quiet" href="#papers">{t('Publicações', 'Publications')}</a></p>
 <ul class="links">{links()}</ul></div>
-{scope(t)}</section>
+{flow(t)}</section>
+<ul class="facts">{facts}</ul>
 <nav class="jump" aria-label="{t('Nesta página', 'On this page')}">{"".join(f'<a href="#{name}">{label}</a>' for name, label in parts)}</nav>
 {section("projects", featured())}
-{section("research", f'<div class="split"><div>{study}</div>{flow(t)}</div>', "soft")}
+{section("research", f'<div class="split"><div>{study}</div>{scope(t)}</div>', "soft")}
+{section("papers", papers)}
+{section("patents", f'<div class="cards three">{patents}</div>', "soft")}
 {section("more", cards(more))}
-{section("papers", years(PAPERS), "soft")}
-{section("patents", f'<div class="cards">{patents}</div>')}
 {section("path", years(((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH), "line"), "soft")}
-{section("teaching", f'<div class="cards">{teaching}</div>')}
-{section("cv", f"""<p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
-<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""", "soft")}"""
+{section("teaching", f'<div class="cards three">{teaching}</div>')}
+{section("cv", f"""<p class="actions"><a class="button" href="{cv('PT-BR')}">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
+<a class="button quiet" href="{cv('EN')}">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""", "soft")}"""
 
 
 # Ícones de linha, em uma grade de 24 por 24.
@@ -503,8 +535,8 @@ def screenchurch(t, root):
 
 
 PAGES = (
-    Page("index", lambda t: t("Jânio Anselmo: projetos", "Jânio Anselmo: projects"),
-         lambda t: t("Programas de código aberto para simular, medir e organizar.", "Open-source programs to simulate, measure and organise."), home),
+    Page("index", lambda t: t("Jânio Anselmo: engenharia, pesquisa e programas abertos", "Jânio Anselmo: engineering, research and open programs"),
+         lambda t: t("Engenheiro eletricista e doutorando na UFSC: campos elétricos pulsados, equipamentos eletrônicos e programas de código aberto.", "Electrical engineer and PhD student at UFSC: pulsed electric fields, electronic equipment and open-source programs."), home, "janio.webp"),
     Page("searcharticle", lambda t: t("SearchArticle: busca de artigos científicos", "SearchArticle: search for scientific articles"),
          lambda t: t("Busca artigos científicos em oito bases de uma vez, com CSV, BibTeX e PDFs abertos.",
                      "Searches eight sources of scientific articles at once, with CSV, BibTeX and open PDFs."), searcharticle, "searcharticle.webp"),

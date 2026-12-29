@@ -205,3 +205,22 @@ pre { border-radius: 14px; background: var(--paper); margin-top: 1.2rem; font-si
 .feature img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-bottom: 1px solid var(--rule); }
 .feature .actions { margin-top: .7rem; gap: .6rem; }
 .feature .button { padding: .6rem 1rem; font-size: .88rem; }
+
+/* Abertura, números e publicações */
+.who { display: flex; align-items: center; gap: 1.3rem; }
+.who .portrait { width: 8.5rem; height: 8.5rem; margin: 0; flex: none; }
+.role { margin-top: .4rem; font-weight: 600; font-size: .95rem; color: var(--link); }
+.page-index .actions { margin-top: 1.3rem; }
+.head .scope text { fill: var(--ink-2); font: 500 13px var(--text); }
+.facts { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); border-bottom: 1px solid var(--rule); }
+.facts li { padding: 1.1rem 1rem 1.1rem 0; }
+.facts strong { display: block; font: 700 1.15rem/1.2 var(--display); letter-spacing: -.02em; color: var(--link); }
+.facts span { font-size: .85rem; color: var(--ink-2); }
+.page-index .sub { margin-top: 1rem; font-weight: 600; }
+.page-index .sub + .years { margin-top: .5rem; }
+.kind { display: inline-block; font-size: .76rem; line-height: 1; padding: .28rem .55rem; border-radius: 1rem; background: var(--band); color: var(--link); white-space: nowrap; }
+.years dd b { font-weight: 700; }
+summary { cursor: pointer; width: fit-content; margin-top: 1.2rem; padding: .55rem 1rem; border: 1px solid var(--band-2); border-radius: 2rem; color: var(--link); font-weight: 600; font-size: .92rem; }
+summary:hover { border-color: var(--accent); }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
+@media (max-width: 520px) { .who .portrait { width: 6.2rem; height: 6.2rem; } .who { gap: 1rem; } }
