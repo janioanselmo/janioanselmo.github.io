@@ -71,9 +71,11 @@ RESEARCH = (
      "2012 to 2014, at UFSC. Electroporation of a single cell with a capillary electrode: numerical studies of the electrical and mechanical effects on the membrane. <a href='https://repositorio.ufsc.br/handle/123456789/194053'>Read the dissertation</a> (in Portuguese)."),
 )
 PAPERS = (
+    ("2027", 'An Educational Impedance Spectroscopy Platform Using ADALM2000 and Digital Lock-In Detection. Rosa, Franco, Anselmo, Pintarelli. <em>IEEE ICIT 2027</em>, Florianópolis (aceito / accepted).'),
     ("2027", '<a href="https://doi.org/10.1016/j.bioelechem.2026.109415">Electroporation memory and cumulative transport in yeast cells: Refining the asymptotic model for multi-pulse protocols</a>. Rodrigues, Guedert, Anselmo, Willrich, Pintarelli, Suzuki. <em>Bioelectrochemistry</em>, v. 173, art. 109415.'),
     ("2026", '<a href="https://doi.org/10.1021/acsomega.6c08327">Differential Glycation-Associated Fluorescence of Human and Bovine Serum Albumin by Glucose and Fructose: Comparative Evaluation and Modulation by Betulinic Acid</a>. Zaniboni, Zeferino, Anselmo, Suzuki, Pedrosa, Silva. <em>ACS Omega</em>, v. 11, n. 49, p. 77144–77158.'),
     ("2026", '<a href="https://doi.org/10.3390/engproc2026163017">Electrical Impedance Spectroscopy Study of Bubble-Associated Interfacial Changes in Physiological Saline Solution Under DC Excitation</a>. Anselmo, Ferreira, González Cuevas, dos Santos, Nicoluzzi, Pintarelli, Suzuki. <em>Engineering Proceedings</em> (ECSA-13), v. 163, art. 17.'),
+    ("2026", '<a href="https://doi.org/10.21203/rs.3.rs-11272859/v1">Modeling Yeast Cell Viability in Continuous-Flow Pulsed Electric Field Treatment</a>. Anselmo, Antônio Júnior, Rodrigues, Pintarelli, Suzuki. <em>Research Square</em>, preprint.'),
     ("2026", '<a href="https://doi.org/10.5281/zenodo.25166744">Omphys: open, modular and verified multiphysics simulation from a declarative model file</a>. Anselmo J., Antônio Júnior, Anselmo T., Pintarelli, Suzuki. <em>Zenodo</em>, preprint.'),
     ("2025", '<a href="https://doi.org/10.1109/LANANO68466.2025.11512299">Sensing Nanopores on Yeast Cells via Pulsed Electric Fields</a>. Silva, Anselmo, Dal Pont, Willrich, Medeiros, Pintarelli, Suzuki. <em>IEEE LANANO 2025</em>, Cuzco, p. 89–94.'),
     ("2025", '<a href="https://doi.org/10.1109/LANANO68466.2025.11512620">Numerical Modeling of PEF Effect on the Action Potential produced by Nanoscale Protein Channels in the Plasma Membrane of Excitable Spherical Cells during Electropermeabilization</a>. Cuevas, Pinto, Bongiolo, Dal Pont, Anselmo, Andrade, Suzuki. <em>IEEE LANANO 2025</em>, Cuzco, p. 147–151.'),
@@ -85,6 +87,8 @@ PAPERS = (
     ("2014", '<a href="http://www.canal6.com.br/cbeb/2014/artigos/cbeb2014_submission_397.pdf">Estudos Numéricos dos Influentes Parâmetros da Eletroporação Através de Microcapilares Estirados</a>. Anselmo, Suzuki, Marques. <em>XXIV Congresso Brasileiro de Engenharia Biomédica</em>, Uberlândia, p. 1341–1344.'),
 )
 PATENTS = (
+    ("2026", "BioSpec V1, programa de computador, com Rosa, Franco, Suzuki e Pintarelli. Pedido de registro BR512026009613-8, no INPI.",
+     "BioSpec V1, computer program, with Rosa, Franco, Suzuki and Pintarelli. Registration request BR512026009613-8, at the Brazilian patent office."),
     ("2026", "Sistema eletrônico de eletroporação baseado em excitação ressonante, com Pintarelli, Antônio Júnior e Suzuki. BR 10 2026 023491-5, depositado pela UFSC.",
      "Electronic electroporation system based on resonant excitation, with Pintarelli, Antônio Júnior and Suzuki. BR 10 2026 023491-5, filed by UFSC."),
     ("2025", "Medição de volume por ultrassom, em tempo real, em caminhões de resíduos líquidos, com Antônio Júnior. BR 10 2025 001160 3, no INPI.",
@@ -210,7 +214,7 @@ def home(t, root):
         return f'<dl class="{kind}">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
 
     parts = (("projects", t("Em destaque", "Featured")), ("research", t("Pesquisa", "Research")), ("more", t("Outros programas", "Other programs")), ("papers", t("Publicações", "Publications")),
-             ("patents", t("Pedidos de patente", "Patent applications")), ("path", t("Trajetória", "Background")),
+             ("patents", t("Patentes e registros", "Patents and registrations")), ("path", t("Trajetória", "Background")),
              ("teaching", t("Ensino e avaliação", "Teaching and review")), ("cv", t("Currículo", "Résumé")))
     title = dict(parts)
     study = "".join(f"<div><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></div>" for a, b, pt, en in RESEARCH)
