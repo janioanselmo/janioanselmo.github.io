@@ -200,3 +200,8 @@ pre { border-radius: 14px; background: var(--paper); margin-top: 1.2rem; font-si
 .specs dt { font-weight: 600; color: var(--link); }
 @media (min-width: 900px) { .product-head { grid-template-columns: 1fr minmax(0, 32rem); } }
 @media (max-width: 520px) { .specs div { grid-template-columns: 1fr; } }
+.portrait { width: 6.5rem; height: 6.5rem; border-radius: 50%; border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--band-2); margin-bottom: 1rem; }
+.cards:has(.feature) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.feature img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-bottom: 1px solid var(--rule); }
+.feature .actions { margin-top: .7rem; gap: .6rem; }
+.feature .button { padding: .6rem 1rem; font-size: .88rem; }

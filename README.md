@@ -7,7 +7,7 @@ Site pessoal de Jânio Anselmo, no visual das páginas do Omphys. **No ar desde 
 - Ver: abrir `docs/index.html` no navegador.
 - Páginas, em português e inglês: geral, SearchArticle, ISF Analyzer, ScreenChurch e OrganizeInvoices. O Omphys entra só na página geral, com ligação para o site dele.
 - Só projetos pessoais públicos. Nada da ENSA Tecnologia, que tem site próprio.
-- Imagem: só a do SearchArticle é foto de tela. Os desenhos do ISF Analyzer e do ScreenChurch são feitos em `source/content.py` e dizem isso na legenda.
+- Imagens: as telas do SearchArticle, do ISF Analyzer e do ScreenChurch são reais, com sinal, letra e músicas inventados nos dois últimos. A do Omphys é um resultado dele. Os desenhos são feitos em `source/content.py`. Os programas em destaque ficam em `FEATURED`.
 - Padrão das páginas de programa: abertura com imagem (`opening`), funções em cartões (`cards`), tabela (`specs`) e instalação. Letras pequenas, fundo branco com verde leve.
 - Mudar um texto ou incluir um projeto: editar `source/content.py` (português e inglês lado a lado) e rodar `python source/build.py`.
 - `docs/` é gerado, menos `docs/assets/`. O GitHub Pages publica a pasta `docs/` do ramo `main`.
@@ -22,6 +22,7 @@ Personal site of Jânio Anselmo, in the style of the Omphys pages. **Online sinc
 - Public personal projects only. Nothing from ENSA Tecnologia, which has its own site.
 - Images: only the SearchArticle one is a screenshot. The ISF Analyzer and ScreenChurch drawings are made in `source/content.py` and say so in the caption.
 - Change a text or add a project: edit `source/content.py` (Portuguese and English side by side) and run `python source/build.py`.
+- Pictures: the SearchArticle, ISF Analyzer and ScreenChurch windows are real, with a made-up signal, lyrics and songs in the last two. The Omphys one is a result of the program. The featured programs are in `FEATURED`.
 - Standard for the program pages: opening with a picture (`opening`), functions in cards (`cards`), table (`specs`) and installation. Small type, white background with light green.
 - `docs/` is generated, except `docs/assets/`. GitHub Pages serves the `docs/` folder of `main`.
 - No passwords, customer data, security defects or code from private repositories.

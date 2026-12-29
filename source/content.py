@@ -33,6 +33,24 @@ PROJECTS = (
 )
 
 
+# Em destaque: imagem, tamanho, descrição nos dois idiomas, botão e endereço do botão
+FEATURED = {
+    "Omphys": ("omphys.webp", 1056, 660, "Escoamento em torno de um cilindro, calculado no Omphys.", "Flow around a cylinder, computed with Omphys.",
+               ("Baixar", "Download"), GITHUB + "Omphys/releases/latest"),
+    "ScreenChurch": ("screenchurch.webp", 1366, 800, "Tela do ScreenChurch, com uma letra de exemplo na prévia.", "ScreenChurch window, with example lyrics in the preview.",
+                     ("Baixar", "Download"), GITHUB + "ScreenChurchProject/releases/latest"),
+    "ISF Analyzer": ("isfanalyzer.webp", 980, 800, "Tela do ISF Analyzer, com um sinal de exemplo.", "ISF Analyzer window, with an example signal.",
+                     ("Instalar", "Install"), "isfanalyzer.html#install"),
+}
+
+
+def shot(t, root, name, note, note_en):
+    """Tela real do programa, com dados inventados."""
+    file, width, height, alt, alt_en, *_ = FEATURED[name]
+    return f'''<section aria-labelledby="screen"><h2 id="screen">{t('Na tela', 'On screen')}</h2>
+<figure class="shot"><img src="{root}assets/{file}" width="{width}" height="{height}" alt="{t(alt, alt_en)}"><figcaption>{t(note, note_en)}</figcaption></figure></section>
+'''
+
 # Programas que partiram do trabalho de outra pessoa: o crédito vai no texto
 SHARED = (
     ("ImpedanceAnalyze4294A", GITHUB + "ImpedanceAnalyze4294A",
@@ -166,33 +184,46 @@ def home(t, root):
             f'<article class="card">{art(name)}<div class="in"><h3><a href="{url}">{name}</a></h3><p>{t(pt, en)}</p><span class="tag">{tag}</span></div></article>'
             for name, url, pt, en, tag in items) + "</div>"
 
+    def featured():
+        items = {item[0]: item for item in PROJECTS}
+        blocks = ""
+        for name, (file, width, height, alt, alt_en, label, link) in FEATURED.items():
+            _, url, pt, en, tag = items[name]
+            blocks += (f'<article class="card feature"><img src="{root}assets/{file}" width="{width}" height="{height}" alt="{t(alt, alt_en)}">'
+                       f'<div class="in"><h3>{name}</h3><p>{t(pt, en)}</p><span class="tag">{tag}</span>'
+                       f'<p class="actions"><a class="button" href="{link}" aria-label="{t(*label)} {name}">{t(*label)}</a>'
+                       f'<a class="button quiet" href="{url}" aria-label="{t("Conhecer", "Learn about")} {name}">{t("Conhecer", "Learn more")}</a></p></div></article>')
+        return f'<div class="cards">{blocks}</div>'
+
     def section(name, body, soft=""):
         return f'<section{soft and " class=soft"} aria-labelledby="{name}"><h2 id="{name}">{title[name]}</h2>{body}</section>'
 
     def years(items, kind="years"):
         return f'<dl class="{kind}">' + "".join(f"<div><dt>{year}</dt><dd>{text}</dd></div>" for year, text in items) + "</dl>"
 
-    parts = (("projects", t("Projetos", "Projects")), ("research", t("Pesquisa", "Research")), ("papers", t("Publicações", "Publications")),
+    parts = (("projects", t("Em destaque", "Featured")), ("research", t("Pesquisa", "Research")), ("more", t("Outros programas", "Other programs")), ("papers", t("Publicações", "Publications")),
              ("patents", t("Pedidos de patente", "Patent applications")), ("path", t("Trajetória", "Background")),
              ("teaching", t("Ensino e avaliação", "Teaching and review")), ("cv", t("Currículo", "Résumé")))
     title = dict(parts)
     study = "".join(f"<div><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></div>" for a, b, pt, en in RESEARCH)
     patents = "".join(f'<article class="panel"><p class="year">{year}</p><p>{t(pt, en)}</p></article>' for year, pt, en in PATENTS)
     teaching = "".join(f'<article class="panel"><h3>{t(a, b)}</h3><p>{t(pt, en)}</p></article>' for a, b, pt, en in TEACHING)
-    return f"""<section class="head"><div><h1>Jânio Anselmo</h1>
+    more = [item for item in PROJECTS + SHARED if item[0] not in FEATURED]
+    return f"""<section class="head"><div><img class="portrait" src="{root}assets/janio.webp" width="320" height="320" alt="{t('Retrato de Jânio Anselmo', 'Portrait of Jânio Anselmo')}"><h1>Jânio Anselmo</h1>
 <p class="lead">{t('Engenheiro eletricista, mestre e doutorando na UFSC. Projeto equipamentos eletrônicos, pesquiso campos elétricos pulsados e faço programas de código aberto.',
   'Electrical engineer, MSc and PhD student at UFSC, Brazil. I design electronic equipment, study pulsed electric fields and write open-source programs.')}</p>
 <ul class="links">{links()}</ul></div>
 {scope(t)}</section>
 <nav class="jump" aria-label="{t('Nesta página', 'On this page')}">{"".join(f'<a href="#{name}">{label}</a>' for name, label in parts)}</nav>
-{section("projects", cards(PROJECTS + SHARED))}
+{section("projects", featured())}
 {section("research", f'<div class="split"><div>{study}</div>{flow(t)}</div>', "soft")}
-{section("papers", years(PAPERS))}
-{section("patents", f'<div class="cards">{patents}</div>', "soft")}
-{section("path", years(((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH), "line"))}
-{section("teaching", f'<div class="cards">{teaching}</div>', "soft")}
+{section("more", cards(more))}
+{section("papers", years(PAPERS), "soft")}
+{section("patents", f'<div class="cards">{patents}</div>')}
+{section("path", years(((t("desde ", "since ") + year if year == "2009" else year, t(pt, en)) for year, pt, en in PATH), "line"), "soft")}
+{section("teaching", f'<div class="cards">{teaching}</div>')}
 {section("cv", f"""<p class="actions"><a class="button" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-PT-BR.pdf">{t('Em português (PDF)', 'In Portuguese (PDF)')}</a>
-<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""")}"""
+<a class="button quiet" href="{GITHUB}CurriculumVitae/blob/main/Janio-Anselmo-CV-EN.pdf">{t('Em inglês (PDF)', 'In English (PDF)')}</a></p>""", "soft")}"""
 
 
 # Ícones de linha, em uma grade de 24 por 24.
@@ -337,7 +368,7 @@ def isfanalyzer(t, root):
   t('medição', 'measurement'), ringdown(label),
   t('Desenho calculado para esta página, não uma medição. O programa marca as cristas, usa as três últimas, se você não escolher outras, e passa por elas a curva do decaimento.',
     'Drawing computed for this page, not a measurement. The program marks the crests, uses the last three unless you choose others, and runs the decay curve through them.'))}
-<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>
+{shot(t, root, "ISF Analyzer", "Tensão e corrente de um pulso inventado para esta foto.", "Voltage and current of a pulse made up for this picture.")}<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>
 <p class="intro">{t('Carregue um ou vários arquivos, ou um .ZIP com as pastas do ensaio.', 'Load one or more files, or a .ZIP with the folders of the experiment.')}</p>
 {cards(does, "wave chart compare power export")}</section>
 <section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{specs(limits)}</section>
@@ -419,8 +450,8 @@ def two_screens(t):
 def screenchurch(t, root):
     does = (
         (t("Letras", "Lyrics"),
-         t("Guarda as músicas e projeta slide por slide. Linha em branco começa um slide novo.",
-           "Keeps the songs and projects them slide by slide. A blank line starts a new slide.")),
+         t("Guarda as músicas e projeta slide por slide. Linha em branco começa um slide novo. Também importa as músicas do Holyrics.",
+           "Keeps the songs and projects them slide by slide. A blank line starts a new slide. It also imports songs from Holyrics.")),
         (t("Bíblia", "Bible"),
          t("Busca e projeta um versículo ou um intervalo, como João 3:16-18.",
            "Finds and projects one verse or a range, such as John 3:16-18.")),
@@ -449,7 +480,7 @@ def screenchurch(t, root):
   t('projeção', 'projection'), two_screens(t),
   t('Esquema, não uma tela do programa. Prepare o próximo conteúdo na prévia; o telão só muda quando você envia.',
     'Diagram, not a screen of the program. Prepare the next content in the preview; the output only changes when you send it.'))}
-<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{cards(does, "text book image layers screen save")}</section>
+{shot(t, root, "ScreenChurch", "A letra e as músicas da tela são inventadas.", "The lyrics and songs on the screen are made up.")}<section aria-labelledby="does"><h2 id="does">{t('O que ele faz', 'What it does')}</h2>{cards(does, "text book image layers screen save")}</section>
 <section aria-labelledby="limits"><h2 id="limits">{t('Antes de usar', 'Before you use it')}</h2>{specs(limits)}</section>
 <section aria-labelledby="install"><h2 id="install">{t('Instalar', 'Install')}</h2>
 <p class="intro">{t('Para Windows 10 ou 11 de 64 bits. Instale antes o <a href="https://www.videolan.org/vlc/">VLC de 64 bits</a>. Não precisa de Python nem de administrador.',
